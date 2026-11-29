@@ -65,7 +65,7 @@ export function App() {
         <div className="footer-inner">
           <div className="footer-identity">
             <span className="footer-wordmark">GOUTAM Lab<span className="brand-cursor" aria-hidden="true">_</span></span>
-            <p>Independent tools for 3D artists and Unreal Engine developers.</p>
+            <p>Independent tools for 3D artists and game developers.</p>
           </div>
           <nav className="footer-col" aria-label="Footer: explore"><h2>Explore</h2><a href="#/">Tools</a><a href="#/tools/easyviewer">EasyViewer</a><a href="#/about">About me</a></nav>
           <nav className="footer-col" aria-label="Footer: help"><h2>Help</h2><a href="#/docs/easyviewer">EasyViewer guide</a><a href="#/docs/ez-topology">E-Z Topology guide</a><a className="footer-terms" href="#/terms">Software terms</a></nav>
