@@ -31,7 +31,7 @@ export const catalog = [
       ['Item inspection', 'Call Inspect Item from gameplay: the item flies into the player’s hands, turns freely and goes back exactly where it was.'],
       ['Turntable mode', 'Drag on the object to spin it, drag anywhere else to orbit the camera. Works with touch on mobile.'],
     ],
-    support: 'Blueprint only, no code modules. Tested on every Unreal Engine version from 5.0 to 5.9 on Windows, and on Android. Builds for Windows, macOS, Linux, Android and iOS. Version 3.1 (free update for owners): easier hotspot clicks, long drags past the screen edge, Inspect while paused and Inspect without possession. Paid product, sold and licensed only through Fab.',
+    support: 'Blueprint only, no code modules. Tested on every Unreal Engine version from 5.0 to 5.9 on Windows, and on Android. Builds for Windows, macOS, Linux, Android and iOS. Version 3.1 (free update for owners): easier hotspot clicks, long drags past the screen edge, Inspect while paused, Inspect without possession, and every Blueprint explained with colour-coded comments. Paid product, sold and licensed only through Fab.',
   },
   {
     id: 'ez-topology',

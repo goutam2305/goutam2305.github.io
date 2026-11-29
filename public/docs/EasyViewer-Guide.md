@@ -136,3 +136,26 @@ The demo maps use Lumen and virtual shadow maps. EasyViewer itself works with an
 Upgrading from 3.0: nothing to change. Hotspot rings now show only while a viewer uses them; turn off Only Show While Viewing on a hotspot to keep the old always-on look.
 
 Upgrading from 2.x: 3.0 uses new asset names and installs alongside the old files. Swap in BP_EasyViewerPawn when ready, then delete the 2.x folders.
+
+## Reading the Blueprints
+
+Every event and function is explained inside its graph, so you can see how EasyViewer works and find what to change for your game.
+
+1. Open any EasyViewer Blueprint, for example BP_EasyViewerPawn or BP_EVHotspot.
+2. Each event and function sits in a blue box that says what it does. The boxes inside it are its steps, in order.
+3. Hover a node with a note to read why it is there and which setting in Details changes it.
+4. Look for the green boxes to find where your own game can hook in.
+
+### Settings
+
+| Setting | What it does |
+| --- | --- |
+| Blue box | What this event or function does. |
+| Grey boxes | The numbered steps inside it. |
+| Orange boxes | Checks and early exits: what has to be true before the rest runs. |
+| Green boxes | The main path, and the places where your game hooks in, such as On Hotspot Changed. |
+| Hover notes | The reason for a node, and the Details setting that changes it. |
+
+Each Blueprint also has a short How to use description: hover it in the Content Browser, or open Class Settings.
+
+The widget Blueprints (WBP_) hold layout only. A box in each one names the Blueprint that drives it, so you can restyle them safely.
