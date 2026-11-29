@@ -44,6 +44,11 @@ Mark details on your object. Players click a ring and the camera flies to that s
 | View Distance | How close the camera comes when the hotspot is selected. |
 | Use Hotspot Rotation | Use the hotspot’s own arrow as the viewing angle. |
 | Marker Color / Active Marker Color | Ring colour at rest and when selected. |
+| Only Show While Viewing | On by default: the ring shows only while a viewer uses this hotspot. Turn it off to show the ring all the time. |
+
+Rings show only while a viewer uses them: in the orbit viewer the hotspots of its focus objects, while inspecting an item only that item’s hotspots. Hotspots spawned at runtime are picked up automatically.
+
+A press that starts on a ring selects it even if the hand moves a little. Elsewhere a press counts as a click if it moves less than Click Drag Threshold (12 px at 1080p, scaled with the screen).
 
 Rings are small and translucent at rest, grow with a glow and name label on hover, and turn to the accent colour when selected.
 
@@ -85,8 +90,16 @@ Let players pick up an item from the world, turn it in their hands and put it ba
 | Inspect Actor | Switch to the orbit viewer around a large object such as a car or statue. |
 | End Inspect / Is Inspecting | Stop inspecting from your own logic, or check the state. |
 | Get Inspect Viewer | Reach the active viewer to change its settings. |
+| Possess Viewer | On BP_EVInspectComponent, on by default. Turn it off to keep your own pawn possessed during Inspect: only the camera switches. |
+| Viewer Shows UI / Viewer Manages Cursor | Turn off when your game draws its own Inspect UI or handles the cursor and input mode. |
 
-The item must be Movable. Physics on the item is paused while it is inspected.
+The item must be Movable. Physics and collision on the item are paused while it is inspected, and it is held closer when a wall is in the way.
+
+Inspect keeps working while the game is paused (Work While Paused on the viewer).
+
+Esc ends Inspect and also reaches your game. If Esc opens your pause menu, check Is Inspecting first. A full-screen HUD whose root is Visible takes the clicks: hide it in On Inspect Started and show it in On Inspect Ended.
+
+Your own Inspect UI: call Set Viewer Input Enabled (false) on the viewer, then use Add Orbit Input, Add Zoom Input, Select Hotspot, Get Relevant Hotspots, Get Active Hotspot and End Inspect.
 
 Hotspots on an item turn it towards the player when clicked.
 
@@ -109,12 +122,17 @@ Every option sits under Easy Viewer in the Details panel of BP_EasyViewerPawn.
 | Settings | Orbit speed, pitch and yaw limits, framing and distances, pan, smoothing, inertia, idle rotation. |
 | Ground | Keep the camera above the bottom of the object or a fixed height. |
 | Keys | Every key can be rebound. |
+| UI | Create Viewer Widget off to use your own UI; Show Hotspot Markers off to hide the rings. |
 | Events | On Focus Changed, On Hotspot Changed, On Input Device Changed, On View Reset, On Inspect Started / Ended. |
 
-Useful functions: Reset View, Set Focus Actor, Next / Previous Target, Fly To Hotspot, Set View, Take Screenshot, Apply Preset, Set Viewer Input Enabled.
+Useful functions: Reset View, Set Focus Actor, Next / Previous Target, Fly To Hotspot, Select Hotspot, Get Relevant Hotspots, Get Active Hotspot, Is Hotspot Relevant, Add Orbit Input, Add Zoom Input, Set View, Take Screenshot, Apply Preset, Set Viewer Input Enabled, Get Viewer Controller.
+
+During a long drag the cursor hides and the view keeps turning past the edge of the window or screen. On release the cursor comes back where the drag started.
 
 On mobile, set Project Settings > Input > Default Touch Interface to None so the default joysticks do not cover the viewer.
 
 The demo maps use Lumen and virtual shadow maps. EasyViewer itself works with any lighting.
+
+Upgrading from 3.0: nothing to change. Hotspot rings now show only while a viewer uses them; turn off Only Show While Viewing on a hotspot to keep the old always-on look.
 
 Upgrading from 2.x: 3.0 uses new asset names and installs alongside the old files. Swap in BP_EasyViewerPawn when ready, then delete the 2.x folders.

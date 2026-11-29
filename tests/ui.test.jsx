@@ -309,7 +309,7 @@ test('EasyViewer page gallery steps through screenshots with buttons and thumbna
   render(<App />);
   const input = user();
   const gallery = () => screen.getByRole('region', { name: 'See it in action.' });
-  assert.ok(within(gallery()).getByRole('heading', { name: 'EasyViewer 3.0' }));
+  assert.ok(within(gallery()).getByRole('heading', { name: 'EasyViewer 3.1' }));
   await input.click(screen.getByRole('button', { name: 'Next screenshot' }));
   assert.ok(within(gallery()).getByRole('heading', { name: 'Focus on a detail' }));
   await input.click(screen.getByRole('button', { name: 'Previous screenshot' }));
