@@ -56,20 +56,22 @@ export function ProjectPage({ project }) {
           <div className="project-platforms">{project.platforms.map((platform) => <span className="platform-tag" key={platform}>{platform}</span>)}
             {project.plannedPlatforms.length > 0 && <span className="planned-inline">{project.plannedPlatforms.join(', ')} support planned</span>}
           </div>
-          <div className="release-note">
+          <div className="release-note project-actions">
+            {store && <a className="documentation-button store-button" href={store} target="_blank" rel="noopener noreferrer"><ArrowSquareOut size={20} aria-hidden="true" /> {project.storeLabel}</a>}
             <a className="documentation-button" href={project.documentationUrl}><BookOpen size={20} aria-hidden="true" /> Read documentation</a>
-            {store ? <a className="documentation-button store-button" href={store} target="_blank" rel="noopener noreferrer"><ArrowSquareOut size={20} aria-hidden="true" /> {project.storeLabel}</a> : download ? <DownloadButton key={project.id} project={project} /> : (
+            {store ? null : download ? <DownloadButton key={project.id} project={project} /> : (
               <><span className="release-state"><DownloadSimple size={20} aria-hidden="true" /> {project.status === 'beta' ? 'Public download coming soon' : 'In development'}</span>
                 <p>{project.status === 'beta' ? 'The first public build will be listed here when it is ready.' : 'Explore the preview. A public build is not available yet.'}</p></>
             )}
           </div>
         </div>
-        <figure className="project-figure">
-          <img src={project.image} alt={project.imageAlt} width="1200" height="800" fetchPriority="high" />
-          <figcaption>{store ? 'Demo scene' : 'Illustrative preview'}</figcaption>
-        </figure>
+        {project.gallery?.length ? <ProjectGallery project={project} /> : (
+          <figure className="project-figure">
+            <img src={project.image} alt={project.imageAlt} width="1200" height="800" fetchPriority="high" />
+            <figcaption>{store ? 'Demo scene' : 'Illustrative preview'}</figcaption>
+          </figure>
+        )}
       </div>
-      <ProjectGallery project={project} />
       <section className="project-features" aria-label="Highlights">
         {project.features.map(([title, text]) => <div key={title}><h2>{title}</h2><p>{text}</p></div>)}
       </section>
@@ -104,7 +106,7 @@ export function AboutPage() {
         <figure className="about-photo player-card">
           <div className="player-bar"><span>Player 1</span><span className="player-blink">● Online</span></div>
           <div className="player-screen">
-            {photoOk ? <img src={about.photo} alt={about.photoAlt} width="400" height="400" onError={() => setPhotoOk(false)} />
+            {photoOk ? <img src={about.photo} alt={about.photoAlt} width="800" height="1000" onError={() => setPhotoOk(false)} />
               : <div className="photo-placeholder" aria-label="Photo coming soon"><span>G</span><small>photo coming soon</small></div>}
           </div>
           <figcaption className="player-stats">

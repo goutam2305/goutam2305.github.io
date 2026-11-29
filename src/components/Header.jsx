@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { FlaskMark } from './FlaskMark';
 
 export function Header({ page }) {
   const header = useRef(null);
@@ -45,7 +46,7 @@ export function Header({ page }) {
       <div className="header-inner">
       <div className="brand-lockup"><a href="#/" className="wordmark" aria-label="GOUTAM Lab home">GOUTAM Lab</a>
         <button className="cursor-button" aria-label={`${cursorPaused ? 'Resume' : 'Pause'} logo cursor`} title={`${cursorPaused ? 'Resume' : 'Pause'} logo cursor`} aria-pressed={cursorPaused} onClick={toggleCursor}>
-          <span className="brand-cursor" aria-hidden="true">_</span>
+          <span className="brand-cursor logo-cursor" aria-hidden="true"><FlaskMark className="brand-logo" /><span className="cursor-bar" /></span>
         </button>
       </div>
       <div className="header-actions">

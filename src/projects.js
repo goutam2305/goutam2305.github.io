@@ -18,7 +18,7 @@ export const catalog = [
     storeUrl: 'https://www.fab.com/listings/705bcc08-2dba-4477-af1f-22d955d5f8c9',
     storeLabel: 'Get it on Fab',
     gallery: [
-      { src: asset('easyviewer/00_overview.jpg'), title: 'EasyViewer 3.1', text: 'Orbit viewer, hotspots, item inspection and turntable. Blueprint only, UE 5.0 – 5.9, mouse, touch and gamepad.', alt: 'EasyViewer screenshot: easyviewer 3.1.' },
+      { youtubeId: 'uagLZWg72qU', src: asset('easyviewer/trailer_poster.jpg'), title: 'Trailer', text: 'Orbit, hotspots, turntable and item inspection in under a minute.', alt: 'EasyViewer trailer.' },
       { src: asset('easyviewer/03_hotspot_chest.jpg'), title: 'Focus on a detail', text: 'Click a hotspot and the camera flies to it, then orbit, pan and zoom stay around that spot.', alt: 'EasyViewer screenshot: focus on a detail.' },
       { src: asset('easyviewer/05_turntable.jpg'), title: 'Turntable mode', text: 'Drag on the object to spin it, drag anywhere else to orbit the camera. Works with touch.', alt: 'EasyViewer screenshot: turntable mode.' },
       { src: asset('easyviewer/07_inspect_item.jpg'), title: 'Item inspection', text: 'Pick up an item from gameplay, turn it in your hands and put it back exactly where it was.', alt: 'EasyViewer screenshot: item inspection.' },

@@ -304,18 +304,26 @@ test('documentation is linked from the product and includes downloadable guides'
   assert.equal(screen.getAllByRole('figure').length, 10);
 });
 
-test('EasyViewer page gallery steps through screenshots with buttons and thumbnails', async () => {
+test('EasyViewer page shows one media viewer: trailer first, then screenshots, with arrows and thumbnails', async () => {
   window.history.replaceState(null, '', '/#/tools/easyviewer');
   render(<App />);
   const input = user();
-  const gallery = () => screen.getByRole('region', { name: 'See it in action.' });
-  assert.ok(within(gallery()).getByRole('heading', { name: 'EasyViewer 3.1' }));
-  await input.click(screen.getByRole('button', { name: 'Next screenshot' }));
-  assert.ok(within(gallery()).getByRole('heading', { name: 'Focus on a detail' }));
-  await input.click(screen.getByRole('button', { name: 'Previous screenshot' }));
-  await input.click(screen.getByRole('button', { name: 'Previous screenshot' }));
-  assert.ok(within(gallery()).getByRole('heading', { name: 'Item inspection' }));
-  await input.click(screen.getByRole('button', { name: /Screenshot 3: Turntable mode/ }));
-  assert.ok(within(gallery()).getByRole('heading', { name: 'Turntable mode' }));
-  assert.equal(screen.getByText('3 / 4').textContent, '3 / 4');
+  const viewer = () => screen.getByRole('region', { name: 'EasyViewer trailer and screenshots' });
+  assert.equal(screen.queryByRole('region', { name: 'See it in action.' }), null);
+  assert.ok(within(viewer()).getByRole('heading', { name: 'Trailer' }));
+  assert.equal(viewer().querySelector('iframe'), null, 'the YouTube player loads only after Play');
+  await input.click(within(viewer()).getByRole('button', { name: 'Play trailer' }));
+  assert.match(viewer().querySelector('iframe').src, /youtube-nocookie\.com\/embed\/uagLZWg72qU/);
+  await input.click(within(viewer()).getByRole('button', { name: 'Next' }));
+  assert.equal(viewer().querySelector('iframe'), null, 'leaving the trailer stops it');
+  assert.ok(within(viewer()).getByRole('heading', { name: 'Focus on a detail' }));
+  await input.click(within(viewer()).getByRole('button', { name: 'Previous' }));
+  await input.click(within(viewer()).getByRole('button', { name: 'Previous' }));
+  assert.ok(within(viewer()).getByRole('heading', { name: 'Item inspection' }));
+  await input.click(within(viewer()).getByRole('button', { name: /Screenshot 2: Turntable mode/ }));
+  assert.ok(within(viewer()).getByRole('heading', { name: 'Turntable mode' }));
+  assert.equal(within(viewer()).getByText('3 / 4').textContent, '3 / 4');
+  const fab = screen.getByRole('link', { name: 'Get it on Fab' });
+  const docs = screen.getByRole('link', { name: 'Read documentation' });
+  assert.ok(fab.compareDocumentPosition(docs) & Node.DOCUMENT_POSITION_FOLLOWING, 'Fab is the first action');
 });
