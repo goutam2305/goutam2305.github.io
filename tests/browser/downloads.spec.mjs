@@ -6,9 +6,11 @@ import { projects } from '../../src/projects.js';
 test('each free tool on the site downloads its exact MZP after terms consent without email or a repository page', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  for (const { id } of projects.filter((project) => project.tier === 'free')) {
+  for (const { id, release } of projects.filter((project) => project.tier === 'free')) {
     await page.goto(`/#/tools/${id}`);
     await page.evaluate(() => localStorage.removeItem('goutam-lab-terms'));
+    await page.getByText('Installer SHA-256', { exact: true }).click();
+    await expect(page.locator('.download-checksum code')).toHaveText(release.sha256);
     await page.getByRole('link', { name: 'Download .mzp', exact: true }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
@@ -20,11 +22,11 @@ test('each free tool on the site downloads its exact MZP after terms consent wit
     const received = page.waitForEvent('download');
     await accept.click();
     const download = await received;
-    expect(download.suggestedFilename()).toMatch(/^E-Z-[A-Za-z]+-[\d.]+-beta\.1\.mzp$/);
+    expect(download.suggestedFilename()).toBe(release.fileName);
     const local = await download.path();
     const bytes = readFileSync(local);
-    const expected = readFileSync(`public/downloads/${download.suggestedFilename()}`);
-    expect(createHash('sha256').update(bytes).digest('hex')).toBe(createHash('sha256').update(expected).digest('hex'));
+    expect(bytes.length).toBe(release.bytes);
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(release.sha256);
     expect(bytes.subarray(0, 2).toString()).toBe('PK');
     await expect(dialog).toHaveCount(0);
     expect(page.url()).toContain(`/#/tools/${id}`);

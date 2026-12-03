@@ -1,4 +1,4 @@
-"""Promote the three audited distributions without changing runtime bytes."""
+"""Reproduce the November 2026 public beta distributions from their audited inputs."""
 import argparse
 import hashlib
 import json
@@ -75,6 +75,11 @@ if __name__ == '__main__':
     parser.add_argument('--terms', type=Path, required=True)
     parser.add_argument('--manifest', type=Path, required=True)
     args = parser.parse_args()
+    if args.manifest.exists():
+        current = json.loads(args.manifest.read_bytes())
+        for project, release in current.items():
+            if project not in CANDIDATES or release['fileName'] != CANDIDATES[project][0].replace('-PRIVATE', ''):
+                parser.exit(1, 'A later release is already recorded. Use a separate manifest and output directory to reproduce the November betas.\n')
     terms = args.terms.read_bytes()
     assert b'personal and commercial' in terms and b'prior consent' in terms
     releases = {}

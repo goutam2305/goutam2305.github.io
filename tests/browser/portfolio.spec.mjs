@@ -346,7 +346,7 @@ test('the approved tool library, light/dark themes and compact filter work', asy
 test('all tool chapters have usable recordings and drawing really animates', async ({ page }) => {
   await page.goto('/#/tools/ez-topology');
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.getByRole('tab')).toHaveCount(10);
+  await expect(page.getByRole('tab')).toHaveCount(12);
   await expect(page.getByRole('link', { name: 'Read documentation' })).toBeVisible();
   await expect(page.locator('.demo-visual img')).toHaveAttribute('src', /draw\.webp$/);
   await page.locator('.demo-visual').scrollIntoViewIfNeeded();
@@ -361,7 +361,7 @@ test('all tool chapters have usable recordings and drawing really animates', asy
   await expect(page.locator('.demo-visual img')).toHaveAttribute('src', /draw\.gif$/);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect(page.locator('.demo-visual img')).toHaveAttribute('src', /draw\.webp$/);
-  for (const name of ['Select', 'Strips', 'Strokes', 'Patches', 'Connect boundaries', 'Contours', 'Loops', 'Tweak', 'Relax']) {
+  for (const name of ['Select', 'Strips', 'Strokes', 'Patches', 'Curve network', 'Rail counts', 'Connect boundaries', 'Contours', 'Loops', 'Tweak', 'Relax']) {
     await page.getByRole('tab', { name, exact: true }).click();
     await page.locator('.demo-visual').scrollIntoViewIfNeeded();
     await expect(page.locator('.demo-player')).toHaveAttribute('data-playing', 'true');
@@ -380,7 +380,7 @@ test('documentation, chapter deep links and downloads work', async ({ page }) =>
   expect(await page.locator('.site-header').evaluate((element) => element.getBoundingClientRect().top)).toBe(0);
   expect(await page.locator('#doc-connect').evaluate((element) => element.getBoundingClientRect().top)).toBeGreaterThanOrEqual(260);
   expect(await page.locator('#doc-connect').evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(300);
-  await expect(page.locator('.doc-content .demo-player')).toHaveCount(10);
+  await expect(page.locator('.doc-content .demo-player')).toHaveCount(12);
   const markdown = await page.request.get('/docs/E-Z-Topology-Guide.md');
   expect(markdown.ok()).toBeTruthy();
   expect(await markdown.text()).toContain('## Connect boundaries');

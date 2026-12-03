@@ -14,7 +14,7 @@ export function DocumentationPage({ section }) {
   return (
     <article className="documentation-page">
       <a className="back-link doc-back" href="#/tools/ez-topology"><ArrowLeft size={18} aria-hidden="true" /> E-Z Topology</a>
-      <div className="doc-intro"><p className="eyebrow">User guide · Beta {guideVersion}</p><h1>E-Z Topology<br />documentation</h1><p>From your first quad to connected patches. A practical guide to the tools, settings and controls in the current 3ds Max beta.</p>
+      <div className="doc-intro"><p className="eyebrow">User guide · {guideVersion}</p><h1>E-Z Topology<br />documentation</h1><p>Build your first quad, grow adjoining panels from surface curves and change an outside edge count while keeping a shared seam fixed.</p>
         <div className="doc-downloads">
           <a href={localAsset('docs/E-Z-Topology-Guide.md')} download><DownloadSimple size={18} aria-hidden="true" /> Download guide</a>
           <a href={localAsset('docs/E-Z-Topology-Guide.pdf')} download><DownloadSimple size={18} aria-hidden="true" /> PDF</a>

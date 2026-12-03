@@ -5,8 +5,8 @@ const table = (rows) => '| Control | What it does |\n| --- | --- |\n' + rows.map
 const numbered = (items) => items.map((item, index) => `${index + 1}. ${item}`).join('\n');
 const text = [
   '# E-Z Topology — User guide',
-  `Beta ${guideVersion} · ${guideDate} · 3ds Max 2026`,
-  'Maya support is planned, not included in this beta. Current beta commands may still be labeled Retopology.',
+  `Release ${guideVersion} · ${guideDate} · 3ds Max 2026`,
+  'Maya support is planned. The current installer runs in 3ds Max 2026 on Windows.',
   '## Getting started',
   ...gettingStarted.map(([title, body], index) => `### ${index + 1}. ${title}\n\n${body}`),
   'Strips and paired rails create geometry automatically. A green patch is a preview: Enter confirms it.',

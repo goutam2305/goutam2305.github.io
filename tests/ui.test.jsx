@@ -283,7 +283,7 @@ test('each tool tab exposes its guide and a controllable recorded demo', async (
   window.history.replaceState(null, '', '/#/tools/ez-topology');
   render(<App />);
   const input = user();
-  assert.equal(screen.getAllByRole('tab').length, 10);
+  assert.equal(screen.getAllByRole('tab').length, 12);
   await input.click(screen.getByRole('tab', { name: 'Patches' }));
   assert.ok(screen.getByRole('button', { name: 'Pause Patches animation' }));
   await input.click(screen.getByRole('button', { name: 'Pause Patches animation' }));
@@ -301,7 +301,7 @@ test('documentation is linked from the product and includes downloadable guides'
   assert.ok(screen.getByRole('navigation', { name: 'Documentation chapters' }));
   assert.ok(screen.getByRole('link', { name: 'Download guide' }).getAttribute('download') !== null);
   assert.ok(screen.getByRole('link', { name: 'PDF' }).href.endsWith('.pdf'));
-  assert.equal(screen.getAllByRole('figure').length, 10);
+  assert.equal(screen.getAllByRole('figure').length, 12);
 });
 
 test('EasyViewer page shows one media viewer: trailer first, then screenshots, with arrows and thumbnails', async () => {

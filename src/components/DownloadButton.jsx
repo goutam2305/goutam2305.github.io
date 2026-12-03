@@ -37,6 +37,7 @@ export function DownloadButton({ project }) {
   return <div className="download-control">
     <a ref={trigger} className="primary-button" href={url} download={project.release.fileName} onClick={start}><DownloadSimple size={20} aria-hidden="true" /> Download .mzp</a>
     <p className="download-meta">{project.release.version} · {Math.ceil(project.release.bytes / 1024)} KB · 3ds Max 2026</p>
+    <details className="download-checksum"><summary>Installer SHA-256</summary><code>{project.release.sha256}</code></details>
     {open && <dialog ref={dialog} className="download-dialog" aria-labelledby="download-heading" aria-describedby="download-summary" onCancel={event => { event.preventDefault(); close(); }}>
       <button className="download-close" type="button" aria-label="Close download terms" onClick={close}>×</button>
       <p className="eyebrow">{project.name}</p>

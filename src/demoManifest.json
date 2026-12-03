@@ -34,6 +34,20 @@
     "height": 646,
     "description": "A green patch preview is confirmed with Enter."
   },
+  "curve-network": {
+    "src": "demos/curve-network.gif",
+    "poster": "demos/curve-network.webp",
+    "width": 820,
+    "height": 570,
+    "description": "A fitted stroke follows the cushion. A second green panel shares the first panel’s side."
+  },
+  "rail-counts": {
+    "src": "demos/rail-counts.gif",
+    "poster": "demos/rail-counts.webp",
+    "width": 820,
+    "height": 542,
+    "description": "One outside rail changes through 5, 9, 12, 3 and 8 edges while the shared side stays at four."
+  },
   "connect": {
     "src": "demos/connect.gif",
     "poster": "demos/connect.webp",

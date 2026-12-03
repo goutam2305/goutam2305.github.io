@@ -275,6 +275,9 @@ img { display: block; max-width: 100%; }
 .doc-downloads { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
 .doc-downloads a, .doc-downloads button { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); border: 1px solid var(--rule); background: none; padding: 10px 13px; font-size: 14px; text-decoration: none; min-height: 42px; }
 .download-meta { color: var(--muted); font-size: 12px; margin: 9px 0 0; }
+.download-checksum { color: var(--muted); font-size: 12px; margin-top: 8px; }
+.download-checksum summary { cursor: pointer; }
+.download-checksum code { display: block; margin-top: 5px; overflow-wrap: anywhere; user-select: all; }
 .download-dialog { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 28px; border: 2px solid var(--edge); background: var(--card); color: var(--ink); box-shadow: 5px 6px 0 #10241c55; }
 .download-dialog::backdrop { background: #101b16b8; }
 .download-dialog h2 { font-family: var(--display); font-size: 30px; line-height: 1.2; margin: 12px 25px 16px 0; }

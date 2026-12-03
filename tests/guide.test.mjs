@@ -1,18 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
-import { toolGuide, sharedSettings, shortcuts } from '../src/guide.js';
+import { guideVersion, toolGuide, sharedSettings, shortcuts } from '../src/guide.js';
+import releases from '../src/releaseManifest.json' with { type: 'json' };
 import manifest from '../src/demoManifest.json' with { type: 'json' };
 
-test('guide covers all nine toolbar tools plus connecting boundaries', () => {
-  assert.deepEqual(toolGuide.map((tool) => tool.id), ['draw', 'select', 'strips', 'strokes', 'patches', 'connect', 'contours', 'loops', 'tweak', 'relax']);
+test('guide matches the installer and covers the tools and patch workflows', () => {
+  assert.equal(guideVersion, releases['ez-topology'].version);
+  assert.deepEqual(toolGuide.map((tool) => tool.id), ['draw', 'select', 'strips', 'strokes', 'patches', 'curve-network', 'rail-counts', 'connect', 'contours', 'loops', 'tweak', 'relax']);
   for (const tool of toolGuide) {
     assert.ok(tool.steps.length >= 4, tool.id);
     assert.ok(tool.settings.length >= 2, tool.id);
     assert.ok(tool.notes.length >= 1, tool.id);
   }
   assert.equal(sharedSettings.length, 14);
-  assert.equal(shortcuts.length, 27);
+  assert.equal(shortcuts.length, 28);
 });
 
 test('every chapter has a real GIF and poster with accurate dimensions', async () => {

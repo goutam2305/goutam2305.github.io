@@ -1,9 +1,9 @@
 {
   "ez-topology": {
-    "version": "0.15.0-beta.1",
-    "fileName": "E-Z-Topology-0.15.0-beta.1.mzp",
-    "bytes": 230586,
-    "sha256": "ceded6a5926448873327b18cce84c77815382dba4b083ecf718e32751a3c4f35"
+    "version": "0.23.0-preview.1",
+    "fileName": "E-Z-Topology-0.23.0-preview.1.mzp",
+    "bytes": 922766,
+    "sha256": "2b0e5c0e3db81ab6115d920d574945c76b8e9fd87b3122729093f3ac09f7fac9"
   },
   "ez-reference": {
     "version": "0.1.0-beta.1",

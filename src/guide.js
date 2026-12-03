@@ -1,8 +1,10 @@
-export const guideVersion = '0.15.0';
-export const guideDate = '11 November 2026';
+import releases from './releaseManifest.json' with { type: 'json' };
+
+export const guideVersion = releases['ez-topology'].version;
+export const guideDate = '3 December 2026';
 
 export const gettingStarted = [
-  ['Open the toolbar', 'Launch the installed command from your 3ds Max toolbar or menu. Current beta builds may still label the command and floating rail Retopology. Hover an icon for its name; right-click a tool or click Settings for its options.'],
+  ['Open the toolbar', 'In 3ds Max 2026, use Scripting → Run Script to open the downloaded .mzp. Choose Install / Repair, then restart Max. In Customize User Interface, add E-Z Topology from the GOUTAM Lab category to your toolbar. Launch it and right-click any tool to see its settings.'],
   ['Pick a source mesh', 'Click Source, then click the mesh in the viewport. Only a mesh can be picked. A separate Editable Poly cage is created; the source is protected while you work. If a saved cage is picked, the existing cage is resumed. Picking a dense source needs one preparation pass.'],
   ['Make your first quad', 'Choose Draw. Click four corners on the source. The fourth click creates a quad automatically. Add two more corners to continue. To work on another side, click that border edge first and place its two new corners.'],
   ['Finish or resume', 'Finish ends editing and keeps the source assignment and completed geometry. The Source menu offers Resume editing, Resume selected cage, New cage, Frame mesh and Clear source. Clear source releases the assignment; it does not delete your scene meshes.'],
@@ -106,7 +108,7 @@ export const toolGuide = [
       'For an existing hole, select its target boundary edges, then choose Patches. Selected edges mode previews a compatible fill automatically. Ctrl-click a boundary vertex to change a marked corner.',
     ],
     settings: [
-      ['Mode', 'Selected edges, Draw outline or Draw four sides. A component selection activates the boundary-driven workflow.'],
+      ['Mode', 'Use Draw outline for four corners, Draw four sides for curved sides, or Curve network for adjoining, editable panels. Selected edges fills a suitable cage boundary. Bridge borders joins two existing open borders.'],
       ['Input', 'Points or Stroke for drawn guides. Selected-edge patches do not need a drawing input.'],
       ['Along / Across', 'Grid divisions for a drawn patch. Opposite existing sides must already have matching counts.'],
       ['Reset corners', 'Restore angle-based corner detection in the selected-boundary workflow. A four-sided fill needs four valid corners.'],
@@ -114,9 +116,41 @@ export const toolGuide = [
     ],
     notes: [
       'A selected four-sided hole needs matching edge counts on opposite sides. Settings never silently change or duplicate the old boundary edges.',
-      'Arbitrary irregular holes, branches, poles and intersecting curve networks are not automatic fills. Simplify the region or correct its topology first.',
+      'To build neighboring panels with different densities before accepting the mesh, choose Curve network and follow the next two chapters.',
       'Changing the source or projection filter invalidates a preview. Refresh and inspect it before confirmation. A failed preview leaves completed geometry unchanged.',
     ],
+  },
+  {
+    id: 'curve-network', name: 'Curve network', toolbar: 'Patches', summary: 'Draw a surface panel, then grow its neighbor with one outside stroke.',
+    result: 'A fitted stroke follows the cushion. A second green panel shares the first panel’s side.',
+    steps: [
+      'Right-click Patches. Set Mode to Curve network, Action to Draw rails and Input to Stroke. On the face of a cushion, hold Ctrl and left-drag to draw a rail. Release and repeat for the opposite side.',
+      'The second rail is selected. Ctrl-click the first rail to add it, then choose Bridge two rails. The two ends connect and a green grid appears. Leave the grid green while planning the neighboring panels.',
+      'Click the orange outer side where you want to continue. Choose Extend from rail. Ctrl-drag one new curve roughly parallel to that side on the same surface. Release to connect both ends automatically. Either stroke direction works.',
+      'Drag an orange anchor to move it. Drag a cyan diamond to change the bend beside that anchor. Esc during the drag cancels the change. Draw the next outside rail or select another exposed side to branch out from there.',
+      'Press Enter with the viewport focused to accept the green network as one connected cage. An immediate Ctrl+Z restores the editable preview.',
+    ],
+    settings: [
+      ['Along / Across', 'Set the default divisions along and across panels. In Draw rails, Ctrl+wheel changes Along and Shift+wheel changes Across. Link counts adjusts both.'],
+      ['Insert loop', 'Choose this action while the grid is green. Hover inside a regular quad, click the cyan preview to add a row, then drag that row to slide it.'],
+    ],
+    notes: ['After acceptance, select a cage border and use Strokes to continue at its existing count. Curve network runs inside E-Z Topology and requires no separate solver installation.'],
+  },
+  {
+    id: 'rail-counts', name: 'Rail counts', toolbar: 'Patches', summary: 'Change the density of a new panel while keeping the shared seam fixed.',
+    result: 'One outside rail changes through 5, 9, 12, 3 and 8 edges while the shared side stays at four.',
+    steps: [
+      'Start from a green Curve network panel. Select an exposed side, choose Extend from rail, then Ctrl-drag and release a new outside rail. The new outside rail is selected.',
+      'Change Rail edges or use the [ and ] keys over the viewport to step by one. Try five edges on a panel growing from a four-edge seam. The interior updates and the older panel keeps its vertices.',
+      'Look for an asterisk beside a connector count. When the perimeter needs another edge for an all-quad fill, the tool can adjust an eligible free connector. Select that side to see its auto-balanced count.',
+      'To hold a connector at its present count, select it and enable Pin this rail count. If a later edit cannot make a valid fill, the previous preview stays visible. Unpin a free connector or change the requested count.',
+      'Orbit to inspect the redistributed edges. Continue drawing while the network is green. Press Enter in the viewport when the whole layout is ready.',
+    ],
+    settings: [
+      ['Rail edges', 'Sets 1–128 edges per open span between junctions. Four edges give five vertices on an open span. Use the Rail picker when sides are close together.'],
+      ['Pin this rail count', 'Holds an eligible free side at its current count. Shared seams and pinned counts stay fixed during local redistribution.'],
+    ],
+    notes: ['These transitions apply to pending panels. To bridge two already accepted cage borders, use equal-count runs in Bridge borders. A cut through a transition pole cannot follow a regular quad loop.'],
   },
   {
     id: 'connect', name: 'Connect boundaries', toolbar: 'Patches', summary: 'Bridge two matching open borders or loft two matching closed loops.',
@@ -240,6 +274,7 @@ export const shortcuts = [
   ['Tab + middle-drag', 'Extend a regular border run or ring in Draw.'],
   ['Ctrl + left-drag', 'Draw a construction stroke in Strips, Strokes, Patches or Contours.'],
   ['Ctrl+wheel', 'Adjust active guide density; selected boundary patches adjust rows/steps.'],
+  ['[ / ] in Curve network', 'Decrease or increase the selected rail count by one edge per open span with the pointer over the viewport.'],
   ['Shift+wheel', 'Strips: width. Strokes: guide-driven rows. Contours/closed lofts: twist. Selected step: width.'],
   ['Ctrl-hover / Ctrl-click', 'Preview / insert a loop in Draw.'],
   ['Ctrl + middle-click', 'Insert a centered loop.'],
@@ -260,7 +295,8 @@ export const shortcuts = [
 export const troubleshooting = [
   ['I drew one point and nothing happens', 'In Points input, Strips needs at least two points and Enter. An outline patch needs four corners. Esc clears the draft; switching tools cancels it. In Stroke input, hold Ctrl and draw rather than clicking.'],
   ['The first stroke did not create any faces', 'Strokes needs two rails and Contours needs two closed sections. The first is a construction guide; the second creates the span.'],
-  ['The patch preview is missing', 'Check that a drawn outline is four-sided, or that selected edges form a supported border. Opposite counts must match; branches, intersections and source misses are rejected. Open current-tool settings to read the reason.'],
+  ['The patch preview is missing', 'Draw outline needs four corners. Selected edges needs a suitable cage border with matching opposite counts. In Curve network, check that each region closes on one source surface. Read the reason in Patches settings.'],
+  ['A rail count stays at the last value', 'Look for pinned or shared sides. An odd perimeter cannot form an all-quad panel with every other count fixed. Unpin a free connector or try the next count, then inspect the green preview.'],
   ['The strip is on the wrong side or cannot project', 'Use a visible broad surface, reduce Width, shorten the stroke and avoid crossing a silhouette or gap. Pick part/material to restrict overlapping source pieces.'],
   ['I want to continue from the other side', 'Draw: click the desired border edge. Strips: Ctrl-drag outward from that highlighted free end. Strokes: select the earlier outer rail, then draw beyond it; or select a cage border in Select first.'],
   ['The brush circle moves but the cage does not', 'Check pins, the protection mask, Borders: Pinned, source filtering and whether the pointer is over cyan cage geometry. Use Free borders only when boundary movement is intended.'],
@@ -271,9 +307,10 @@ export const troubleshooting = [
 export const limitations = [
   'Guide-driven strips and patches stay editable while their recipes remain attached. Direct topology edits can bake the affected guide region.',
   'Changing density across an existing shared seam can be rejected to preserve neighboring faces and protected vertices.',
-  'The general solver does not fill arbitrary irregular holes, unequal-count boundaries, branching curve networks or pole layouts automatically.',
-  'Selected-boundary spans are direct cage geometry, not rich tangent/variable-width guide handles.',
-  'Source-centered symmetry needs an empty or compatible cage. General feature snapping, UV transfer and richer curve handles are future work.',
+  'Curve network can redistribute unequal counts on a pending panel. Bridge borders still requires two equal-count runs on a connected source part.',
+  'For automatic whole-surface topology, Guided Auto includes Flow direction and Attract edge path. These influence the layout. Exact guide chains and support rows require the optional QuadWild runtime described in the installed QUICKSTART.md. The manual Curve network workflow runs with the installer alone.',
+  'Enter commits a curve network to ordinary cage faces. Immediate Undo restores its handles. A saved, accepted network cannot be reopened as editable rails.',
+  'Source-centered symmetry needs an empty or compatible cage. Cuts through transition poles, per-anchor strip width and UV transfer are outside this release.',
   'The overlay is translucent and front-facing; complex overlaps do not have full per-pixel masking. Restrict the source part when necessary.',
   '3ds Max 2026 is the current test platform. Maya support is planned and is not included in this beta.',
 ];
