@@ -71,20 +71,20 @@ test('a focused mechanic request remains intact while the document is hidden', a
   container.querySelector('.tool-card').getBoundingClientRect = () => ({ left: 40, right: 440, top: 300, bottom: 900, width: 400, height: 600 });
   await act(async () => { container.querySelector('.tool-card-link').focus(); });
   const actor = container.querySelector('.workshop-mechanic');
-  assert.equal(actor.dataset.project, 'easyviewer');
+  assert.equal(actor.dataset.project, 'owui');
   try {
     await act(async () => {
       Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
       document.dispatchEvent(new window.Event('visibilitychange'));
     });
-    assert.equal(actor.dataset.project, 'easyviewer');
+    assert.equal(actor.dataset.project, 'owui');
   } finally {
     await act(async () => {
       Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
       document.dispatchEvent(new window.Event('visibilitychange'));
     });
   }
-  assert.equal(actor.dataset.project, 'easyviewer');
+  assert.equal(actor.dataset.project, 'owui');
 });
 
 afterEach(() => {

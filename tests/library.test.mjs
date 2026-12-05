@@ -24,8 +24,8 @@ test('website assets allow only the approved MZPs and exclude loose private runt
   assert.deepEqual(names.filter(name => /\.mzp$/i.test(name)).map(name => name.replaceAll('\\', '/')).sort(), catalog.filter(project => project.release).map(project => `downloads/${project.release.fileName}`).sort());
 });
 
-test('only EasyViewer, OWUI Ultimate and E-Z Topology are on the site; hidden tools have no page or guide route', () => {
-  assert.deepEqual(projects.map((p) => p.id), ['easyviewer', 'owui', 'ez-topology']);
+test('only OWUI Ultimate, EasyViewer and E-Z Topology are on the site (OWUI first); hidden tools have no page or guide route', () => {
+  assert.deepEqual(projects.map((p) => p.id), ['owui', 'easyviewer', 'ez-topology']);
   assert.deepEqual(catalog.filter((p) => p.hidden).map((p) => p.id), ['ez-stitchnseam', 'ez-reference']);
   for (const { id } of catalog.filter((p) => p.hidden)) {
     for (const hash of [`#/tools/${id}`, `#/docs/${id}`, `#/docs/${id}?section=overview`]) assert.equal(parseRoute(hash).page, 'not-found', hash);

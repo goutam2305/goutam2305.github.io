@@ -123,7 +123,7 @@ test('a wrench nudge gets a directional glance before the mechanic resumes its p
   await page.goto('/');
   await page.locator('.tool-card-link').first().hover();
   const actor = page.locator('.workshop-mechanic');
-  await expect(actor).toHaveAttribute('data-project', 'easyviewer');
+  await expect(actor).toHaveAttribute('data-project', 'owui');
   const wrench = page.getByRole('button', { name: 'Swing long wrench' });
   await wrench.focus();
   await page.keyboard.press('ArrowLeft');
@@ -131,10 +131,10 @@ test('a wrench nudge gets a directional glance before the mechanic resumes its p
   await expect(actor).toHaveAttribute('data-attention', 'wrench');
   await expect(actor).toHaveAttribute('data-look', /left|right|up|down/);
   expect(await page.locator('.mechanic-sprite').evaluate(el => getComputedStyle(el).backgroundImage)).toContain('mechanic-gaze.png');
-  await expect(actor).toHaveAttribute('data-project', 'easyviewer');
+  await expect(actor).toHaveAttribute('data-project', 'owui');
   await page.clock.runFor(2800);
   await expect(actor).not.toHaveAttribute('data-attention', 'wrench');
-  await expect(actor).toHaveAttribute('data-project', 'easyviewer');
+  await expect(actor).toHaveAttribute('data-project', 'owui');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('.workshop-scene')).toHaveAttribute('data-motion', 'paused');
   const paused = await actor.getAttribute('style');
@@ -193,7 +193,7 @@ test('height-only window changes keep the mechanic visible at its selected proje
   const box = await actor.boundingBox();
   expect(box.y + box.height).toBeLessThanOrEqual(520);
   await expect(actor).toHaveAttribute('data-work-zone', zone);
-  await expect(actor).toHaveAttribute('data-project', 'easyviewer');
+  await expect(actor).toHaveAttribute('data-project', 'owui');
 });
 
 test('a wrench moved during a long descent is noticed after he reaches a safe working pause', async ({ page }) => {
@@ -214,7 +214,7 @@ test('a wrench moved during a long descent is noticed after he reaches a safe wo
   }
   await expect(actor).toHaveAttribute('data-attention', 'wrench');
   expect(await page.locator('.mechanic-sprite').evaluate(el => getComputedStyle(el).backgroundImage)).toContain('mechanic-gaze.png');
-  await expect(actor).toHaveAttribute('data-project', 'easyviewer');
+  await expect(actor).toHaveAttribute('data-project', 'owui');
 });
 
 test('reduced-motion lighting remains attached to the sticky lamp when scrolling', async ({ page }) => {
@@ -494,7 +494,7 @@ test('mechanic visits a hovered project without blocking its link and cancels on
   await page.goto('/');
   await expect(page.locator('.workshop-mechanic')).toBeVisible();
   await page.locator('.tool-card').first().hover();
-  await expect(page.locator('.workshop-mechanic')).toHaveAttribute('data-project', 'easyviewer');
+  await expect(page.locator('.workshop-mechanic')).toHaveAttribute('data-project', 'owui');
   await expect.poll(() => page.locator('.workshop-mechanic').getAttribute('data-action'), { timeout: 15000 }).toMatch(/weld|tighten|hammer|inspect|adjust|reconsider/);
   expect(await page.locator('.mechanic-drop-rope').evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThan(20);
   await page.locator('.tool-card-link').first().click();
@@ -532,14 +532,14 @@ test('an idle mechanic can physically pull the cord and explain the action', asy
 test('focused project work survives a hidden tab and retargets a moved card', async ({ page }) => {
   await page.goto('/');
   await page.locator('.tool-card-link').first().focus();
-  await expect(page.locator('.workshop-mechanic')).toHaveAttribute('data-project', 'easyviewer');
+  await expect(page.locator('.workshop-mechanic')).toHaveAttribute('data-project', 'owui');
   await page.waitForTimeout(700);
   const before = await page.locator('.workshop-mechanic').evaluate(el => el.style.transform);
   await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
   await expect(page.locator('.workshop-scene')).toHaveAttribute('data-motion', 'paused');
   await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' }); document.dispatchEvent(new Event('visibilitychange')); });
   await page.waitForTimeout(300);
-  await expect(page.locator('.workshop-mechanic')).toHaveAttribute('data-project', 'easyviewer');
+  await expect(page.locator('.workshop-mechanic')).toHaveAttribute('data-project', 'owui');
   const after = await page.locator('.workshop-mechanic').evaluate(el => el.style.transform);
   // A resumed route continues from where it was paused, rather than respawning.
   const x = value => Number(value.match(/translate3d\(([-.\d]+)/)[1]);
@@ -554,7 +554,7 @@ test('focused project work survives a hidden tab and retargets a moved card', as
     copy.dataset.projectId = 'reflow';
     grid.insertBefore(copy, original);
   });
-  await expect(page.locator('.workshop-mechanic')).toHaveAttribute('data-project', 'easyviewer');
+  await expect(page.locator('.workshop-mechanic')).toHaveAttribute('data-project', 'owui');
   await expect.poll(() => page.locator('.workshop-mechanic').getAttribute('data-action')).toMatch(/climb|walk/);
 });
 

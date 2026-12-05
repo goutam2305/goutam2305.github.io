@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { projects, filterProjects, getDownloadUrl, parseRoute, getInitialTheme } from '../src/projects.js';
 
-test('EasyViewer is first; E-Z Topology plans Maya, not as a current platform', () => {
-  assert.equal(projects[0].name, 'EasyViewer');
+test('OWUI Ultimate is first; E-Z Topology plans Maya, not as a current platform', () => {
+  assert.equal(projects[0].name, 'OWUI Ultimate');
   assert.deepEqual(projects.map((p) => p.tier), ['paid', 'paid', 'free']);
   assert.equal(projects.length, 3);
   const topology = projects.find((p) => p.id === 'ez-topology');
