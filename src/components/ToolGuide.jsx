@@ -3,11 +3,11 @@ import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
 import { toolGuide } from '../guide';
 import { DemoPlayer } from './DemoPlayer';
 
-export function SettingsTable({ rows, title = 'Settings' }) {
+export function SettingsTable({ rows, title = 'Settings', columns = ['Setting', 'What it does'] }) {
   return (
     <div className="settings-table-wrap">
       <table className="settings-table"><caption className="sr-only">{title}</caption>
-        <thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>
+        <thead><tr><th scope="col">{columns[0]}</th><th scope="col">{columns[1]}</th></tr></thead>
         <tbody>{rows.map(([name, text]) => <tr key={name}><th scope="row">{name}</th><td>{text}</td></tr>)}</tbody>
       </table>
     </div>
@@ -17,11 +17,12 @@ export function SettingsTable({ rows, title = 'Settings' }) {
 export function ToolInstructions({ tool, showNotes = true }) {
   return (
     <div className="tool-instructions">
-      <h3>How to use it</h3>
+      {/* A section may name its own parts (labels), for example a roadmap: Next update / Later / Keep in mind. */}
+      <h3>{tool.labels?.steps ?? 'How to use it'}</h3>
       <ol>{tool.steps.map((step) => <li key={step}>{step}</li>)}</ol>
-      <h3>Settings & controls</h3>
-      <SettingsTable rows={tool.settings} title={`${tool.name} settings`} />
-      {showNotes && <div className="tool-notes"><h3>Keep in mind</h3>{tool.notes.map((note) => <p key={note}>{note}</p>)}</div>}
+      <h3>{tool.labels?.settings ?? 'Settings & controls'}</h3>
+      <SettingsTable rows={tool.settings} title={tool.labels?.settings ?? `${tool.name} settings`} columns={tool.labels?.columns} />
+      {showNotes && <div className="tool-notes"><h3>{tool.labels?.notes ?? 'Keep in mind'}</h3>{tool.notes.map((note) => <p key={note}>{note}</p>)}</div>}
     </div>
   );
 }

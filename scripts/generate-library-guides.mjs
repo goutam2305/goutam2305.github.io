@@ -9,7 +9,8 @@ for (const guide of Object.values(libraryGuides)) {
     `GOUTAM Lab | ${guide.platform ?? '3ds Max 2026'} | ${guide.availability ?? 'Free beta preview'}`,
     guide.introduction,
     guide.installNote ?? freeInstall,
-    ...guide.sections.map((section) => `## ${section.name}\n\n${section.summary}\n\n${section.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\n\n### Settings\n\n| Setting | What it does |\n| --- | --- |\n${section.settings.map(([name, description]) => `| ${name} | ${description} |`).join('\n')}\n\n${section.notes.join('\n\n')}`),
+    // A section may name its own parts (labels), for example the OWUI roadmap: Next update / Later.
+    ...guide.sections.map((section) => `## ${section.name}\n\n${section.summary}\n\n${section.labels?.steps ? `### ${section.labels.steps}\n\n` : ''}${section.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\n\n### ${section.labels?.settings ?? 'Settings'}\n\n| ${(section.labels?.columns ?? ['Setting', 'What it does']).join(' | ')} |\n| --- | --- |\n${section.settings.map(([name, description]) => `| ${name} | ${description} |`).join('\n')}\n\n${section.notes.join('\n\n')}`),
     ...(guide.comingSoon.length ? ['## Coming soon', ...guide.comingSoon.map((name) => `${name}: not available in this beta.`)] : []),
   ];
   await writeFile(`public/${guide.document}`, parts.join('\n\n') + '\n');

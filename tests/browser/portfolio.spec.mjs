@@ -312,8 +312,9 @@ test.afterEach(async ({ page }) => expect(errors.get(page)).toEqual([]));
 test('the approved tool library, light/dark themes and compact filter work', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('.tool-card')).toHaveCount(2);
+  await expect(page.locator('.tool-card')).toHaveCount(3);
   await expect(page.getByRole('heading', { name: 'EasyViewer', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'OWUI Ultimate', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'E-Z Topology' })).toBeVisible();
   await expect(page.getByText(/StitchNSeam|E-Z Reference/)).toHaveCount(0);
   await expect(page.getByText('Segmentation', { exact: true })).toHaveCount(0);
