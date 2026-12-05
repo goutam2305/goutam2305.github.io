@@ -152,7 +152,7 @@ export const libraryGuides = {
     document: 'docs/EasyViewer-Guide.md',
     platform: 'Unreal Engine 5.0 – 5.9',
     availability: 'Paid, licensed through Fab',
-    installNote: 'EasyViewer is a complete Unreal Engine project. In the Epic Games Launcher, find it in your Fab library and choose Create Project, then open the EV_Demo map and press Play. To use it in a project you already have, right-click the EasyViewer folder in the Content Browser and choose Migrate. Want to try it first? The free playable demo (Windows) is at github.com/goutam2305/goutam2305.github.io/releases/tag/easyviewer-demo-1.0. Questions: discord.gg/YbMuvUwPXw (#ev-help).',
+    installNote: 'EasyViewer is a complete Unreal Engine project. In the Epic Games Launcher, find it in your Fab library and choose Create Project, then open the EV_Demo map and press Play. To use it in a project you already have, right-click the EasyViewer folder in the Content Browser and choose Migrate. Want to try it first? The free playable demo (Windows) is at drive.google.com/file/d/1Wsv7kj3lVGhObQwpn7rPgLKYMHIKrWhh/view. Questions: discord.gg/YbMuvUwPXw (#ev-help).',
     introduction: 'Set up an orbit viewer, hotspots and item inspection in your Unreal Engine project. Everything is Blueprint, so every graph can be opened and changed.',
     comingSoon: [],
     sections: [
