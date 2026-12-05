@@ -69,6 +69,7 @@ export function App() {
           </div>
           <nav className="footer-col" aria-label="Footer: explore"><h2>Explore</h2><a href="#/">Tools</a><a href="#/tools/easyviewer">EasyViewer</a><a href="#/about">About me</a></nav>
           <nav className="footer-col" aria-label="Footer: help"><h2>Help</h2><a href="#/docs/easyviewer">EasyViewer guide</a><a href="#/docs/ez-topology">E-Z Topology guide</a><a className="footer-terms" href="#/terms">Software terms</a></nav>
+          <nav className="footer-col" aria-label="Footer: community"><h2>Community</h2><a href="https://www.youtube.com/channel/UCxd30Bgfyg_DzmDX8uaNmzA" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://discord.gg/YbMuvUwPXw" target="_blank" rel="noopener noreferrer">Discord</a></nav>
           <div className="footer-col"><h2>Get EasyViewer</h2><p>Orbit viewer, hotspots and item inspection for Unreal Engine.</p><a className="footer-cta" href={fabUrl} target="_blank" rel="noopener noreferrer">On Fab <ArrowUpRight size={16} aria-hidden="true" /></a></div>
         </div>
         <div className="footer-bar"><div className="footer-bar-inner"><small>© {new Date().getFullYear()} GOUTAM Lab · Made one tool at a time.</small><button className="back-to-top" onClick={backToTop} aria-label="Back to top" title="Back to top"><span>Back to top</span><ArrowUp size={20} aria-hidden="true" /></button></div></div>

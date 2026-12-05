@@ -24,8 +24,8 @@ test('website assets allow only the approved MZPs and exclude loose private runt
   assert.deepEqual(names.filter(name => /\.mzp$/i.test(name)).map(name => name.replaceAll('\\', '/')).sort(), catalog.filter(project => project.release).map(project => `downloads/${project.release.fileName}`).sort());
 });
 
-test('only EasyViewer and E-Z Topology are on the site; hidden tools have no page or guide route', () => {
-  assert.deepEqual(projects.map((p) => p.id), ['easyviewer', 'ez-topology']);
+test('only EasyViewer, OWUI Ultimate and E-Z Topology are on the site; hidden tools have no page or guide route', () => {
+  assert.deepEqual(projects.map((p) => p.id), ['easyviewer', 'owui', 'ez-topology']);
   assert.deepEqual(catalog.filter((p) => p.hidden).map((p) => p.id), ['ez-stitchnseam', 'ez-reference']);
   for (const { id } of catalog.filter((p) => p.hidden)) {
     for (const hash of [`#/tools/${id}`, `#/docs/${id}`, `#/docs/${id}?section=overview`]) assert.equal(parseRoute(hash).page, 'not-found', hash);
@@ -44,7 +44,7 @@ test('product documentation routes resolve to their own project', () => {
 test('each new guide contains settings and an attached document without topology instructions', async () => {
   assert.ok(existsSync('src/libraryGuides.js'), 'Independent library guides are missing');
   const { libraryGuides } = await import('../src/libraryGuides.js');
-  for (const id of ['ez-stitchnseam', 'ez-reference', 'easyviewer']) {
+  for (const id of ['ez-stitchnseam', 'ez-reference', 'easyviewer', 'owui']) {
     const guide = libraryGuides[id];
     assert.ok(guide.sections.length >= 3);
     assert.ok(guide.sections.every((s) => s.steps.length >= 2 && s.settings.length >= 2));

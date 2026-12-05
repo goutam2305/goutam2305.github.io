@@ -95,12 +95,12 @@ afterEach(() => {
   media.matches = false;
 });
 
-test('gallery has EasyViewer and E-Z Topology, Tools/About me navigation and a quiet footer', () => {
+test('gallery has EasyViewer, OWUI Ultimate and E-Z Topology, Tools/About me navigation and a quiet footer', () => {
   render(<App />);
   const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
   assert.deepEqual(within(navigation).getAllByRole('link').map((link) => link.textContent), ['Tools', 'About me']);
-  assert.equal(screen.getAllByRole('article').length, 2);
-  assert.equal(screen.getAllByRole('img').length, 2);
+  assert.equal(screen.getAllByRole('article').length, 3);
+  assert.equal(screen.getAllByRole('img').length, 3);
   assert.equal(screen.queryByText('Segmentation'), null);
   assert.equal(screen.queryByText('Generate Mesh'), null);
   assert.equal(screen.getByRole('heading', { name: 'E-Z Topology' }).tagName, 'H2');
@@ -147,7 +147,7 @@ test('Available shows the available tools and the filter can return to All tools
   assert.equal(screen.queryAllByRole('article').length, 2);
   await input.click(screen.getByRole('button', { name: 'Filter tools: Available' }));
   await input.click(screen.getByRole('menuitemradio', { name: 'All tools' }));
-  assert.equal(screen.getAllByRole('article').length, 2);
+  assert.equal(screen.getAllByRole('article').length, 3);
   assert.equal(document.activeElement, screen.getByRole('button', { name: 'Filter tools: All tools' }));
 });
 
@@ -313,7 +313,7 @@ test('EasyViewer page shows one media viewer: trailer first, then screenshots, w
   assert.ok(within(viewer()).getByRole('heading', { name: 'Trailer' }));
   assert.equal(viewer().querySelector('iframe'), null, 'the YouTube player loads only after Play');
   await input.click(within(viewer()).getByRole('button', { name: 'Play trailer' }));
-  assert.match(viewer().querySelector('iframe').src, /youtube-nocookie\.com\/embed\/uagLZWg72qU/);
+  assert.match(viewer().querySelector('iframe').src, /youtube-nocookie\.com\/embed\/DFiwO78sUlQ/);
   await input.click(within(viewer()).getByRole('button', { name: 'Next' }));
   assert.equal(viewer().querySelector('iframe'), null, 'leaving the trailer stops it');
   assert.ok(within(viewer()).getByRole('heading', { name: 'Focus on a detail' }));

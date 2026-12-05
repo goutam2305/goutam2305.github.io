@@ -4,8 +4,8 @@ import { projects, filterProjects, getDownloadUrl, parseRoute, getInitialTheme }
 
 test('EasyViewer is first; E-Z Topology plans Maya, not as a current platform', () => {
   assert.equal(projects[0].name, 'EasyViewer');
-  assert.deepEqual(projects.map((p) => p.tier), ['paid', 'free']);
-  assert.equal(projects.length, 2);
+  assert.deepEqual(projects.map((p) => p.tier), ['paid', 'paid', 'free']);
+  assert.equal(projects.length, 3);
   const topology = projects.find((p) => p.id === 'ez-topology');
   assert.equal(topology.documentationUrl, '#/docs/ez-topology');
   assert.deepEqual(topology.platforms, ['3ds Max']);
@@ -14,10 +14,11 @@ test('EasyViewer is first; E-Z Topology plans Maya, not as a current platform', 
 });
 
 test('available means a real approved download, including beta releases', () => {
-  assert.deepEqual(filterProjects(projects, 'available'), projects);
-  assert.deepEqual(filterProjects([{ ...projects[1], downloadUrl: null }], 'available'), []);
-  const released = { ...projects[1], downloadUrl: 'https://example.com/releases/tool.zip' };
-  assert.deepEqual(filterProjects([released, ...projects], 'available'), [released, ...projects]);
+  assert.deepEqual(filterProjects(projects, 'available'), projects.filter((p) => p.status !== 'coming-soon'));
+  const topology = projects.find((p) => p.id === 'ez-topology');
+  assert.deepEqual(filterProjects([{ ...topology, downloadUrl: null }], 'available'), []);
+  const released = { ...topology, downloadUrl: 'https://example.com/releases/tool.zip' };
+  assert.deepEqual(filterProjects([released, ...projects], 'available'), [released, ...projects.filter((p) => p.status !== 'coming-soon')]);
   for (const downloadUrl of ['javascript:alert(1)', '/missing.zip', 'http://example.com/tool.zip', 'not a url']) {
     assert.equal(getDownloadUrl({ downloadUrl }), null);
   }
