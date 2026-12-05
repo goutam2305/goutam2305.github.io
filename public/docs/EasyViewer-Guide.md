@@ -4,7 +4,51 @@ GOUTAM Lab | Unreal Engine 5.0 – 5.9 | Paid, licensed through Fab
 
 Set up an orbit viewer, hotspots and item inspection in your Unreal Engine project. Everything is Blueprint, so every graph can be opened and changed.
 
-EasyViewer is a complete Unreal Engine project. In the Epic Games Launcher, find it in your Fab library and choose Create Project, then open the EV_Demo map and press Play. To use it in a project you already have, right-click the EasyViewer folder in the Content Browser and choose Migrate.
+EasyViewer is a complete Unreal Engine project. In the Epic Games Launcher, find it in your Fab library and choose Create Project, then open the EV_Demo map and press Play. To use it in a project you already have, right-click the EasyViewer folder in the Content Browser and choose Migrate. Want to try it first? The free playable demo (Windows) is at github.com/goutam2305/goutam2305.github.io/releases/tag/easyviewer-demo-1.0. Questions: discord.gg/YbMuvUwPXw (#ev-help).
+
+## Getting started
+
+One Blueprint in the level shows an object; one component on your player adds item inspection to gameplay.
+
+1. In the Epic Games Launcher, open EasyViewer from your Fab library and choose Create Project.
+2. Open EV_Demo and press Play to try the orbit viewer, hotspots and turntable. The button at the top switches to EV_InspectDemo: look at an item and press E.
+3. In your own level, drag BP_EasyViewerPawn in and set Focus Actor to the object you want to show, then press Play.
+4. For inspection from gameplay, add BP_EVInspectComponent to your Player Controller and call Inspect Item when the player presses a key.
+
+### Settings
+
+| Setting | What it does |
+| --- | --- |
+| BP_EasyViewerPawn | The viewer. Every option is under Easy Viewer in its Details panel. |
+| BP_EVHotspot | A clickable spot on your object, with a title, description and view distance. |
+| BP_EVInspectComponent | Adds Inspect Item and Inspect Actor to your player. |
+| BP_EVPreset | A data asset that applies a whole set of viewer settings at once. |
+
+Try it before you buy: the free playable demo (Windows) has both demo maps.
+
+Every Blueprint is commented: open any graph to see how it works and where your game hooks in (see Reading the Blueprints).
+
+## Your own project
+
+EasyViewer needs no Game Mode, character or C++ of its own: your classes stay yours.
+
+1. Create the EasyViewer project once, then right-click its EasyViewer folder in the Content Browser and choose Migrate into your project. Keep the folder name.
+2. For a showcase: place BP_EasyViewerPawn and set Focus Actor. It takes over player 0 when the level starts.
+3. For gameplay: add BP_EVInspectComponent to your own Player Controller or character, then call Inspect Item (or Inspect Actor for big objects) from your input, for example a key or a tap on an item.
+4. Bind On Inspect Started and On Inspect Ended to hide your HUD or pause your own systems while inspecting.
+
+### Settings
+
+| Setting | What it does |
+| --- | --- |
+| Possess Viewer | On by default. Turn it off on BP_EVInspectComponent to keep your own pawn possessed: only the camera switches. |
+| Viewer Shows UI / Viewer Manages Cursor | Turn off when your game draws its own Inspect UI or handles the cursor and input mode. |
+| Create Viewer Widget | Turn off on the viewer to use your own UI; drive it with Add Orbit Input, Add Zoom Input, Select Hotspot and End Inspect. |
+| Your pause menu | Esc ends Inspect and also reaches your game: check Is Inspecting before opening your pause menu. |
+
+The item you inspect must be Movable. Physics and collision on it are paused while it is held.
+
+On mobile, set Project Settings > Input > Default Touch Interface to None so the default joysticks do not cover the viewer.
 
 ## Orbit viewer
 
@@ -159,3 +203,24 @@ Every event and function is explained inside its graph, so you can see how EasyV
 Each Blueprint also has a short How to use description: hover it in the Content Browser, or open Class Settings.
 
 The widget Blueprints (WBP_) hold layout only. A box in each one names the Blueprint that drives it, so you can restyle them safely.
+
+## Common fixes
+
+The answers we give most often. Still stuck? Ask in the Discord help forum with your engine version and a screenshot.
+
+1. Check the Output Log for red text when you press Play.
+2. Compare your setup with the demo maps: EV_Demo for the viewer, EV_InspectDemo and BP_EVDemoPlayer for inspection.
+3. Read the comments in the Blueprint you are calling: the orange boxes show the checks that must pass.
+4. Post in #ev-help on discord.gg/YbMuvUwPXw with your engine version, EasyViewer version and a screenshot.
+
+### Settings
+
+| Setting | What it does |
+| --- | --- |
+| Esc opens my pause menu while inspecting | Esc ends Inspect and also reaches your game. Check Is Inspecting before opening your menu. |
+| Clicks do not reach the viewer during Inspect | A full-screen HUD whose root is Visible takes them. Hide it in On Inspect Started and show it in On Inspect Ended. |
+| The item does not move or spin | Set its Mobility to Movable. |
+| Hotspot rings never show | They show only while a viewer uses them. Check Follow Actor, or turn off Only Show While Viewing. |
+| Joysticks cover the screen on mobile | Set Default Touch Interface to None. |
+
+Upgrading from 3.0: nothing to change. From 2.x: 3.x installs alongside the old files; swap in BP_EasyViewerPawn, then delete the 2.x folders.
