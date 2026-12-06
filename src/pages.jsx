@@ -13,6 +13,7 @@ import { ProjectGallery } from './components/ProjectGallery';
 import { filterProjects, getDownloadUrl, getStoreUrl, projects, tiers } from './projects';
 import { about } from './about';
 import { JourneyMap, JourneyCard } from './components/JourneyMap';
+import { SupportNote } from './components/SupportNote';
 
 export function ToolsPage({ filter, setFilter }) {
   const visible = filterProjects(projects, filter);
@@ -76,6 +77,7 @@ export function ProjectPage({ project }) {
         {project.features.map(([title, text]) => <div key={title}><h2>{title}</h2><p>{text}</p></div>)}
       </section>
       <section className="support-note"><h2>Platform support</h2><p>{project.support}</p></section>
+      {project.tier === 'free' && <SupportNote />}
       {project.id === 'ez-topology' ? <ToolGuide /> : <LibraryGuide key={project.id} project={project} />}
     </div>
   );
@@ -111,7 +113,7 @@ export function AboutPage() {
           </div>
           <figcaption className="player-stats">
             <span><b>Gowthaman</b> aka Goutam</span>
-            <span>Class: 3D artist · Tool maker</span>
+            <span>Class: 3D artist · Game developer</span>
             <span className="player-xp" aria-hidden="true"><i style={{ width: '72%' }} /></span>
           </figcaption>
         </figure>
@@ -119,7 +121,7 @@ export function AboutPage() {
       </header>
 
       <section className="about-section journey-section" aria-labelledby="journey-heading">
-        <div className="journey-heading"><div><p className="eyebrow">The journey</p><h2 id="journey-heading">From engineer to tool maker.</h2></div><p className="tier-note">Pick a level on the map to read that chapter.</p></div>
+        <div className="journey-heading"><div><p className="eyebrow">The journey</p><h2 id="journey-heading">From engineer to game developer.</h2></div><p className="tier-note">Pick a level on the map to read that chapter.</p></div>
         <JourneyMap stops={about.journey} selected={selected} onSelect={select} />
       </section>
 
@@ -134,8 +136,9 @@ export function AboutPage() {
         <p className="eyebrow">What’s next</p>
         <h2 id="next-heading">{about.next.title}</h2>
         {about.next.text.map((text) => <p key={text}>{text}</p>)}
-        <a className="documentation-button" href="#/">See the tools <ArrowUpRight size={20} aria-hidden="true" /></a>
+        <div className="about-next-actions"><a className="documentation-button" href="#/">See the projects and tools <ArrowUpRight size={20} aria-hidden="true" /></a><a className="documentation-button" href="#/contact">Get in touch <ArrowUpRight size={20} aria-hidden="true" /></a></div>
       </section>
+      <SupportNote title="Support my work" text="The free tools stay free. If my work has helped you, you can buy me a coffee. It keeps the free tools updated and helps the next one ship." />
     </article>
   );
 }

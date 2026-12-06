@@ -6,8 +6,8 @@ export const about = {
   photoAlt: 'Portrait of Gowthaman.',
   lead: 'I’m Gowthaman, Goutam for short. An engineer who fell for 3D and never looked back.',
   intro: [
-    'I’m a senior 3D artist based in Bangalore. Alongside my day job I build the things I wish I had: small tools, Unreal Engine projects and useful game assets.',
-    'GOUTAM Lab is where all of it lives, the paid projects on Fab and the free tools you can download right here.',
+    'I’m a senior 3D artist based in Bangalore, and a game developer at heart. Alongside my day job I build the things I wish I had: tools, game projects and assets for 3D and game development.',
+    'GOUTAM Lab is where all of it lives: paid projects on Fab and free tools you can download right here.',
   ],
   // Stops on the journey map, oldest first. The last one is "you are here".
   journey: [
@@ -49,9 +49,9 @@ export const about = {
     },
     {
       id: 'now', short: 'Ashley Furniture', when: 'Now', place: 'Bangalore',
-      title: 'Senior artist, and building tools', role: 'Senior 3D artist at Ashley Furniture',
-      text: 'Today I develop furniture as 3D products at Ashley Furniture in Bangalore. In my own time I turn everything I have learned into tools and assets: EasyViewer for Unreal Engine and the E-Z tools for 3ds Max.',
-      tags: ['Furniture 3D', 'Unreal tools', '3ds Max tools'],
+      title: 'Senior artist, and building for games', role: 'Senior 3D artist at Ashley Furniture',
+      text: 'Today I develop furniture as 3D products at Ashley Furniture in Bangalore. In my own time I turn everything I have learned into tools, assets and game projects: OWUI Ultimate and EasyViewer for Unreal Engine and the free E-Z tools for 3ds Max.',
+      tags: ['Furniture 3D', 'Game development', 'Tools'],
       now: true,
     },
   ],
@@ -66,9 +66,9 @@ export const about = {
     ['Movies', 'I went to a Tamil-medium school and could barely speak English. Hollywood movies taught me the rest.'],
   ],
   next: {
-    title: 'More tools. Free and paid.',
+    title: 'More to come. Free and paid.',
     text: [
-      'More Unreal Engine projects and game assets are on the way, along with new free tools for 3D artists.',
+      'More projects, tools and assets for 3D and game development are on the way, for more engines and apps, free and paid.',
       'Further ahead, I want to explore real-time rendering inside DCC applications.',
     ],
   },

@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { DownloadSimple } from '@phosphor-icons/react/dist/csr/DownloadSimple';
 import { getDownloadUrl } from '../projects';
 import { termsVersion } from '../terms';
+import { site } from '../site';
 
 const consentKey = 'goutam-lab-terms';
 export function DownloadButton({ project }) {
   const [open, setOpen] = useState(false);
   const [accepted, setAccepted] = useState(false);
+  const [thanks, setThanks] = useState(false);
   const trigger = useRef(null);
   const dialog = useRef(null);
   const url = getDownloadUrl(project);
@@ -23,7 +25,7 @@ export function DownloadButton({ project }) {
   const start = event => {
     let agreed = false;
     try { agreed = localStorage.getItem(consentKey) === termsVersion; } catch { /* Consent still works when storage is unavailable. */ }
-    if (agreed) return;
+    if (agreed) { setThanks(true); return; }
     event.preventDefault(); setAccepted(false); setOpen(true);
   };
   const download = () => {
@@ -33,10 +35,12 @@ export function DownloadButton({ project }) {
     link.href = url; link.download = project.release.fileName;
     document.body.append(link); link.click(); link.remove();
     close();
+    setThanks(true);
   };
   return <div className="download-control">
     <a ref={trigger} className="primary-button" href={url} download={project.release.fileName} onClick={start}><DownloadSimple size={20} aria-hidden="true" /> Download .mzp</a>
     <p className="download-meta">{project.release.version} · {Math.ceil(project.release.bytes / 1024)} KB · 3ds Max 2026</p>
+    {thanks && site.kofiUrl && <div className="download-thanks" role="status"><p>Thanks for downloading {project.name}! If it saves you time, you can <a href={site.kofiUrl} target="_blank" rel="noopener noreferrer">buy me a coffee ☕</a>. Totally optional.</p><button type="button" className="download-thanks-close" aria-label="Dismiss" onClick={() => setThanks(false)}>×</button></div>}
     <details className="download-checksum"><summary>Installer SHA-256</summary><code>{project.release.sha256}</code></details>
     {open && <dialog ref={dialog} className="download-dialog" aria-labelledby="download-heading" aria-describedby="download-summary" onCancel={event => { event.preventDefault(); close(); }}>
       <button className="download-close" type="button" aria-label="Close download terms" onClick={close}>×</button>

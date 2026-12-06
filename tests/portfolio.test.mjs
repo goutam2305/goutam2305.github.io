@@ -33,6 +33,7 @@ test('filters preserve ordering and expose the expected development projects', (
 test('static hash routes support direct links and reject malformed paths', () => {
   for (const hash of ['', '#', '#/', '#/tools']) assert.equal(parseRoute(hash).page, 'tools');
   assert.equal(parseRoute('#/about').page, 'about');
+  assert.equal(parseRoute('#/contact').page, 'contact');
   assert.equal(parseRoute('#/tools/ez-topology').project.name, 'E-Z Topology');
   assert.equal(parseRoute('#/docs/ez-topology').page, 'documentation');
   assert.equal(parseRoute('#/docs/ez-topology?section=patches').section, 'patches');

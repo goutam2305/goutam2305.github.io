@@ -98,7 +98,7 @@ afterEach(() => {
 test('gallery has EasyViewer, OWUI Ultimate and E-Z Topology, Tools/About me navigation and a quiet footer', () => {
   render(<App />);
   const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
-  assert.deepEqual(within(navigation).getAllByRole('link').map((link) => link.textContent), ['Tools', 'About me']);
+  assert.deepEqual(within(navigation).getAllByRole('link').map((link) => link.textContent), ['Tools', 'About me', 'Contact']);
   assert.equal(screen.getAllByRole('article').length, 3);
   assert.equal(screen.getAllByRole('img').length, 3);
   assert.equal(screen.queryByText('Segmentation'), null);
@@ -326,4 +326,25 @@ test('EasyViewer page shows one media viewer: trailer first, then screenshots, w
   const fab = screen.getByRole('link', { name: 'Get it on Fab' });
   const docs = screen.getByRole('link', { name: 'Read documentation' });
   assert.ok(fab.compareDocumentPosition(docs) & Node.DOCUMENT_POSITION_FOLLOWING, 'Fab is the first action');
+});
+
+test('contact page has a form and the other ways to reach the lab', () => {
+  window.history.replaceState(null, '', '/#/contact');
+  render(<App />);
+  assert.equal(document.title, 'Contact — GOUTAM Lab');
+  for (const name of ['Your name', 'Your email', 'Topic', 'Message']) assert.ok(screen.getByLabelText(name));
+  assert.ok(screen.getByRole('button', { name: /Send message/ }));
+  assert.ok(screen.getByRole('link', { name: /Join the Discord/ }));
+});
+
+test('the coffee note shows on free tools and About, never on paid products', async () => {
+  window.history.replaceState(null, '', '/#/tools/ez-topology');
+  render(<App />);
+  assert.ok(screen.getByRole('complementary', { name: 'Support GOUTAM Lab' }));
+  for (const hash of ['/#/tools/easyviewer', '/#/tools/owui']) {
+    await act(async () => { window.history.replaceState(null, '', hash); window.dispatchEvent(new window.HashChangeEvent('hashchange')); });
+    assert.equal(screen.queryByRole('complementary', { name: 'Support GOUTAM Lab' }), null);
+  }
+  await act(async () => { window.history.replaceState(null, '', '/#/about'); window.dispatchEvent(new window.HashChangeEvent('hashchange')); });
+  assert.ok(screen.getByRole('complementary', { name: 'Support GOUTAM Lab' }));
 });

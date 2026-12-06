@@ -179,6 +179,7 @@ export function filterProjects(items, filter) {
 export function parseRoute(hash = '') {
   if (hash === '' || hash === '#' || hash === '#/' || hash === '#/tools') return { page: 'tools' };
   if (hash === '#/about') return { page: 'about' };
+  if (hash === '#/contact') return { page: 'contact' };
   if (hash === '#/terms') return { page: 'terms' };
   const documentation = /^#\/docs\/ez-topology(?:\?section=([a-z-]+))?$/.exec(hash);
   if (documentation) return { page: 'documentation', section: documentation[1] ?? null };
