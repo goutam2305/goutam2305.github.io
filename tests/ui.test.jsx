@@ -144,7 +144,7 @@ test('Available shows the available tools and the filter can return to All tools
   const input = user();
   await input.click(screen.getByRole('button', { name: 'Filter tools: All tools' }));
   await input.click(screen.getByRole('menuitemradio', { name: 'Available' }));
-  assert.equal(screen.queryAllByRole('article').length, 2);
+  assert.equal(screen.queryAllByRole('article').length, 3); // OWUI Ultimate, EasyViewer and E-Z Topology (OWUI live on Fab since 6 Dec 2026)
   await input.click(screen.getByRole('button', { name: 'Filter tools: Available' }));
   await input.click(screen.getByRole('menuitemradio', { name: 'All tools' }));
   assert.equal(screen.getAllByRole('article').length, 3);
