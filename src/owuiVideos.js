@@ -9,7 +9,7 @@ export const owuiVideos = {
     text: 'New in 1.1: UI Studio, animation presets, the HUD layout editor and the Setup Wizard, with all five themes.', alt: 'OWUI Ultimate 1.1 trailer.',
   },
   overview: {
-    youtubeId: '', src: asset('owui/overview_11_poster.jpg'), title: 'Feature overview',
+    youtubeId: '_62RRY7fPvc', src: asset('owui/overview_11_poster.jpg'), title: 'Feature overview',
     text: 'Everything inside version 1.1, and how it drops into your own project, in five and a half minutes.', alt: 'OWUI Ultimate 1.1 feature overview video.',
   },
   core: {

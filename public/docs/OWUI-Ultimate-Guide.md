@@ -10,6 +10,8 @@ OWUI Ultimate is a complete Unreal Engine project. In the Epic Games Launcher, f
 
 One component on your Player Controller runs the whole UI. A config data asset tells it what to show.
 
+Video: [Feature overview](https://www.youtube.com/watch?v=_62RRY7fPvc)
+
 1. Open your Player Controller Blueprint (or make one and set it in your Game Mode).
 2. Add the AC_OWUI_Manager component.
 3. Set its Config to DA_OWUI_Config_Default, or better, to your own duplicate of it in your own folder.
