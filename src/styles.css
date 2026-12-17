@@ -647,6 +647,8 @@ img { display: block; max-width: 100%; }
 .media-caption { position: relative; margin-top: 12px; padding-right: 60px; }
 .media-caption h2 { font-family: var(--display); font-size: 20px; margin: 0 0 4px; }
 .media-caption p { color: var(--muted); margin: 0; line-height: 1.6; font-size: 14px; }
+.guide-video { margin: 22px 0 28px; max-width: 760px; }
+.guide-video figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .media-counter { position: absolute; right: 0; top: 2px; font: 700 13px/1 var(--display); color: var(--muted); border: 1px solid var(--rule); padding: 6px 8px; }
 @media (max-width: 719px) { .media-viewer { grid-row: 2; } }
 @media (prefers-reduced-motion: reduce) { .media-image { animation: none; } .media-thumb, .media-play-badge { transition: none; } }

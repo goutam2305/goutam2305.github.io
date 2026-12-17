@@ -5,6 +5,7 @@ import { DownloadSimple } from '@phosphor-icons/react/dist/csr/DownloadSimple';
 import { Printer } from '@phosphor-icons/react/dist/csr/Printer';
 import { libraryGuides } from '../libraryGuides';
 import { ToolInstructions } from './ToolGuide';
+import { GuideVideo } from './GuideVideo';
 import { scrollToChapter } from '../chapterNavigation';
 
 const localAsset = (path) => `${import.meta.env?.BASE_URL ?? './'}${path}`;
@@ -54,7 +55,7 @@ export function LibraryDocumentationPage({ project, section }) {
       </div>
       <div className="doc-layout"><nav className="doc-toc" aria-label="Documentation chapters"><p>On this page</p>{guide.sections.map((item) => <a key={item.id} href={chapterUrl(item.id)} aria-current={section === item.id ? 'location' : undefined}
         onClick={(event) => { if (window.location.hash === chapterUrl(item.id)) { event.preventDefault(); scrollToChapter(item.id); } }}>{item.name}</a>)}</nav>
-        <div className="doc-content">{guide.sections.map((item) => <section className="doc-chapter" key={item.id}><h2 id={`doc-${item.id}`} tabIndex={-1}>{item.name}</h2><p className="chapter-summary">{item.summary}</p><ToolInstructions tool={item} /></section>)}
+        <div className="doc-content">{guide.sections.map((item) => <section className="doc-chapter" key={item.id}><h2 id={`doc-${item.id}`} tabIndex={-1}>{item.name}</h2><p className="chapter-summary">{item.summary}</p><GuideVideo video={item.video} /><ToolInstructions tool={item} /></section>)}
           {guide.comingSoon.length > 0 && <section><h2>Coming soon</h2><ul>{guide.comingSoon.map((name) => <li key={name}>{name} — not available in this beta.</li>)}</ul></section>}
         </div>
       </div>

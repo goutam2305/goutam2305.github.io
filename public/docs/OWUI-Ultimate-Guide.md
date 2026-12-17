@@ -51,6 +51,8 @@ OWUI sits on top of your game. It needs no Game Mode, Pawn, character, HUD class
 | Your own saves | Keep them: OWUI saves only player settings unless you use its Save and Load screens. |
 | Theme demo keys | The theme demos’ extra keys and key card turn on only with the kit’s own demo controllers, so your keys stay free. |
 
+New in 1.1: the Setup Wizard does these steps for you. Right-click /Game/OWUI/Editor/EUW_OWUI_SetupWizard, choose Run Editor Utility Widget, pick a look, packs and your maps, then press Check to see what it will do and Set Up to do it.
+
 UE 5.0 comes in two versions: Enhanced Input (turn the plugin on) and Classic Input (no plugin; key remapping writes your classic Action Mappings). UE 5.1 and later need no input setup.
 
 Key remapping goes through one library, BPFL_OWUI_InputMap (Apply Keys, Keys Of Action). To use another input system, change only that library.
@@ -130,6 +132,7 @@ A full settings screen, key remapping and a save system are ready to use, all dr
 | Max Save Slots / Auto Save Slots | Slots on the Save and Load screens, and how many autosaves to keep. |
 | Save Profiles | Up to three profiles, each with its own saves. |
 | Save Version | Stored in every save and shown on the Load screen; saves from another version are marked. |
+| Upscalers | Video > Upscaling. TSR always works; DLSS, FSR and XeSS, with their frame generation and low latency rows, show only when their plugin is in your project. Each one is a small data asset in /Game/OWUI/Content/Upscalers. |
 
 Set Project Settings > Maps & Modes > Game Instance Class to BP_OWUI_GameInstance (or reparent yours to it) so the next level loads in the background behind the loading screen.
 
@@ -187,6 +190,32 @@ Demo maps: L_OWUI_NeonCoastDemo, L_OWUI_VectorDemo, L_OWUI_DreadDemo, L_OWUI_Gil
 
 Theme fonts are under the SIL Open Font Licence; the licence texts are in each theme’s Fonts folder.
 
+## Look, motion and layout
+
+New in 1.1: restyle the whole UI while the game runs, pick ready menu animations, and let players arrange their own HUD.
+
+1. Play L_OWUI_Phase0Demo and press F12 to open the UI Studio. Change colours, shape, type and motion, then save the look.
+2. In the Studio’s Motion tab, choose one of the 20 animation presets: each sets how the title, buttons and panel come in, with a hover and a press style.
+3. For your own widgets, wrap them in OWUI Animate and choose a preset in its Details. It plays when your screen opens.
+4. Open Settings > Accessibility > HUD Layout (or the Studio’s HUD tab) to move, resize, fade or hide HUD parts. The layout is saved with the settings.
+
+### Settings
+
+| Setting | What it does |
+| --- | --- |
+| UI Studio | Look, Colours, Shape, Type, Motion and HUD tabs, with undo and redo, Compare With Theme, a readability check and saved looks. |
+| Animation Style | A player setting on the Accessibility tab: the presets your game offers. Reduce Motion still calms everything down. |
+| HUD Layout Default / HUD Layout Locked | In your config: the layout players start with, and the parts they may not move. |
+| OWUI Look To Theme | Editor tool: turns a look saved in the Studio into a normal theme asset. |
+| OWUI Layout To Config | Editor tool: writes a layout you made while playing into your config. |
+| OWUI Keyframes | Editor tool: writes a preset into one of your widget’s animations as a few normal keys you can edit. |
+
+The editor tools are in /Game/OWUI/Editor: right-click one and choose Run Editor Utility Widget.
+
+L_OWUI_PresetsDemo shows all 20 presets.
+
+Open DA_OWUI_Screen_Studio with Open Screen to use the Studio from your own key. Leave it out if players should not restyle your game.
+
 ## Reading the Blueprints
 
 Every event and function is explained inside its graph, so you can see how OWUI works and find where your game plugs in.
@@ -214,23 +243,22 @@ The demo controllers (BP_OWUI_DemoController and one per pack and theme) show th
 
 What we plan to add next. Updates are free for everyone who owns the kit; plans can change, and Discord always has the latest.
 
-### Next update (1.1)
+### Next
 
 1. Video tutorials: OWUI in a fresh project, adding it to your own Player Controller and Game Mode, switching themes, and each pack.
-2. Animation presets: ready animations you pick from a list with no keyframes (slide in from any side, fade, zoom, pop, bounce, flip, shake, glitch, typewriter text, list stagger), on any OWUI screen, button or HUD module, or on your own widgets with one call.
-3. A branded start scene for the front-end map.
-4. Upscaler settings: DLSS, FSR and XeSS options on the Graphics tab when the plugin is in your project.
+2. A branded start scene for the front-end map.
 
 ### Later
 
 | Feature | What it adds |
 | --- | --- |
-| HUD layout editor | Players move and resize HUD parts themselves, and the layout is saved. |
 | Achievements and codex | An achievements / trophies screen and a lore codex. |
 | Character creation | A customisation screen with a 3D preview. |
 | Multiplayer screens | Lobby, party, server browser and match results. |
 | More languages | Japanese, Chinese, Korean and Russian, and native-speaker reviews of the current six. |
 | New showcase themes | More complete looks alongside Neon Coast, Vector, Dread, Gilded and Redline. |
+
+Version 1.1 is out: animation presets, the UI Studio, the HUD Layout editor, upscaler settings and the Setup Wizard are all in the kit now.
 
 The gameplay packs will later also be sold on their own for projects that need only one. OWUI Ultimate already includes all of them.
 

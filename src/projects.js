@@ -1,4 +1,5 @@
 import releases from './releaseManifest.json' with { type: 'json' };
+import { owuiGalleryVideos } from './owuiVideos.js';
 const asset = (name) => `${import.meta.env?.BASE_URL ?? './'}assets/${name}`;
 
 // Set hidden: true to take a project off the site without deleting its entry or files.
@@ -18,8 +19,7 @@ export const catalog = [
     storeUrl: 'https://www.fab.com/listings/989c8b9f-183d-4225-b251-f9f9719c993e',
     storeLabel: 'Get it on Fab',
     gallery: [
-      { youtubeId: 'B--luybDcKQ', src: asset('owui/trailer_poster.jpg'), title: 'Trailer', text: 'Menus, HUD, packs and all five themes in 90 seconds.', alt: 'OWUI Ultimate trailer.' },
-      { youtubeId: 'lqUCH0ylIko', src: asset('owui/overview_poster.jpg'), title: 'Feature overview', text: 'Everything inside, and how it drops into your own project, in four minutes.', alt: 'OWUI Ultimate feature overview video.' },
+      ...owuiGalleryVideos,
       { src: asset('owui/01_neon_coast_menu.jpg'), title: 'Neon Coast theme', text: 'Open-world crime look: sunset neon, slanted buttons and a continue card. One of five showcase themes.', alt: 'OWUI screenshot: Neon Coast main menu.' },
       { src: asset('owui/02_redline_hub.jpg'), title: 'Redline theme', text: 'Competitive shooter look: a play hub with modes, player card and party slots.', alt: 'OWUI screenshot: Redline play hub.' },
       { src: asset('owui/03_dread_menu.jpg'), title: 'Dread theme', text: 'Survival horror look: typewriter text, film grain and a failing light.', alt: 'OWUI screenshot: Dread main menu.' },
@@ -33,6 +33,7 @@ export const catalog = [
       ['HUD from one call', 'Your game sends values with Report Stat and Push Notice. Stat bars, notices, subtitles, objectives, ammo, XP and a skill bar update on their own.'],
       ['Eight gameplay packs', 'Map & Navigation, Inventory & Inspect, Quest Journal, Skill Tree, Weapon Customization, Shop & Crafting, Combat HUD and Weapon Wheel.'],
       ['Five showcase themes', 'Neon Coast, Vector, Dread, Gilded and Redline, each with its own HUD, main menu, pause screen and demo map, plus 15 animated button styles.'],
+      ['Make it yours (new in 1.1)', 'Press F12 and restyle the whole UI while the game runs. 20 animation presets, a HUD layout editor for players, DLSS, FSR and XeSS settings, and a Setup Wizard for your own project.'],
     ],
     support: 'Blueprint only, no code modules or plugins. Made for PC, console and big screens with keyboard, mouse and gamepad. Tested on every Unreal Engine version from 5.0 to 5.9 on Windows (UE 5.0 in an Enhanced Input and a Classic Input version). Every Blueprint is explained with colour-coded comments. Paid product, sold and licensed only through Fab. Try the free playable demo (Windows) first: github.com/goutam2305/goutam2305.github.io/releases/tag/owui-demo-1.0. Help and guides on Discord: discord.gg/YbMuvUwPXw.',
   },

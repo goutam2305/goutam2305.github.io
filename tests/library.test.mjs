@@ -73,6 +73,16 @@ test('EasyViewer gallery images exist and each has a title and caption', () => {
   }
 });
 
+test('OWUI videos: every poster exists and an unpublished video never reaches the product page', async () => {
+  const { owuiVideos, owuiGalleryVideos } = await import('../src/owuiVideos.js');
+  for (const video of [...Object.values(owuiVideos), ...owuiGalleryVideos]) {
+    assert.ok(existsSync(`public/${video.src.replace(/^.*?assets\//, 'assets/')}`), video.src);
+    assert.ok(video.title && video.text && video.alt);
+  }
+  assert.ok(owuiGalleryVideos.length >= 2);
+  for (const video of owuiGalleryVideos) assert.match(video.youtubeId, /^[\w-]{11}$/);
+});
+
 test('paid product guides never show 3ds Max install steps or free-beta terms', async () => {
   const { libraryGuides } = await import('../src/libraryGuides.js');
   const wrong = /3ds ?Max|\bMZP\b|into Max|free beta|software terms|free personal/i;
