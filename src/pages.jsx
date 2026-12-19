@@ -76,6 +76,20 @@ export function ProjectPage({ project }) {
       <section className="project-features" aria-label="Highlights">
         {project.features.map(([title, text]) => <div key={title}><h2>{title}</h2><p>{text}</p></div>)}
       </section>
+      {project.packs && (
+        <section className="product-packs" aria-labelledby="packs-heading">
+          <h2 id="packs-heading">Only need one part?</h2>
+          <p className="product-packs-note">Start free with the Settings Menu, or buy a single pack. They share one core, so they work together. {project.name} has all of it.</p>
+          <ul>{project.packs.map((pack) => (
+            <li key={pack.name}>
+              <img src={pack.image} alt="" width="960" height="540" loading="lazy" />
+              <h3>{pack.name} <span>{pack.price}</span></h3>
+              <p>{pack.text}</p>
+              <a className="documentation-button" href={getStoreUrl(pack)} target="_blank" rel="noopener noreferrer" aria-label={`${pack.storeLabel}: ${pack.name}`}><ArrowSquareOut size={20} aria-hidden="true" /> {pack.storeLabel}</a>
+            </li>
+          ))}</ul>
+        </section>
+      )}
       <section className="support-note"><h2>Platform support</h2><p>{project.support}</p></section>
       {project.tier === 'free' && <SupportNote />}
       {project.id === 'ez-topology' ? <ToolGuide /> : <LibraryGuide key={project.id} project={project} />}

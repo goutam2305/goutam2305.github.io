@@ -125,3 +125,16 @@ test('paid products are sold on Fab only and free tools are downloaded here only
     }
   }
 });
+
+test('OWUI packs: each one has a picture, text and its own Fab listing; the free one comes first', async () => {
+  const { getStoreUrl } = await import('../src/projects.js');
+  const { packs } = projects.find((p) => p.id === 'owui');
+  assert.equal(packs.length, 4);
+  assert.equal(packs[0].price, 'Free');
+  assert.equal(new Set(packs.map(getStoreUrl)).size, 4);
+  for (const pack of packs) {
+    assert.ok(getStoreUrl(pack));
+    assert.ok(existsSync(`public/${pack.image.replace(/^.*?assets\//, 'assets/')}`), pack.image);
+    assert.ok(pack.name && pack.text && pack.storeLabel);
+  }
+});

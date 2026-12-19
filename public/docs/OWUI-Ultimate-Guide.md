@@ -65,6 +65,8 @@ OWUI uses plain UMG and does not take over the viewport. With another menu frame
 
 Every menu, dialog and the HUD is a screen: a widget described by a screen data asset. The top screen gets the keys.
 
+Video: [Base Kit overview](https://www.youtube.com/watch?v=IfE_HScR73Q)
+
 1. Call Open Screen with a screen data asset, for example DA_OWUI_Screen_Pause on your pause key.
 2. Back (Escape, B or Circle) closes it when Close With Back is on in the screen data.
 3. To make your own screen, create a widget whose parent is W_OWUI_ScreenBase and a PDA_OWUI_Screen data asset that points at it.

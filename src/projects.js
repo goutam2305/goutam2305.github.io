@@ -26,6 +26,12 @@ export const catalog = [
       { src: asset('owui/04_quest_journal.jpg'), title: 'Quest Journal', text: 'Active, completed and failed quests with steps, rewards and tracking to the HUD.', alt: 'OWUI screenshot: quest journal.' },
       { src: asset('owui/05_skill_tree.jpg'), title: 'Skill Tree', text: 'Skill trees from data: ranks, costs, parent skills, points and a reset.', alt: 'OWUI screenshot: skill tree.' },
     ],
+    packs: [
+      { name: 'OWUI Settings Menu', price: 'Free', image: asset('owui/packs/settings-menu.jpg'), storeUrl: 'https://www.fab.com/listings/14a6ca40-b0be-4940-bb24-7234c57c68bc', storeLabel: 'Get it free on Fab', text: 'The full settings screen, free: graphics, upscalers, audio, accessibility, key and gamepad rebinding, plus a pause menu.' },
+      { name: 'OWUI Base Kit', price: 'Paid', image: asset('owui/packs/base-kit.jpg'), storeUrl: 'https://www.fab.com/listings/e9db4d29-d143-434d-92cc-570b56d2544c', storeLabel: 'Get it on Fab', text: 'Front end, settings, saves, pause, loading screens, photo mode, HUD with a layout editor, and UI Studio.' },
+      { name: 'OWUI Map & Navigation', price: 'Paid', image: asset('owui/packs/map-navigation.jpg'), storeUrl: 'https://www.fab.com/listings/9a0853c1-ac76-4eea-96f2-e2b09b4bf083', storeLabel: 'Get it on Fab', text: 'World map, minimap, compass and a scanner pulse, with markers, waypoints and pings shared across all of them.' },
+      { name: 'OWUI Weapon Customization', price: 'Paid', image: asset('owui/packs/weapon-customization.jpg'), storeUrl: 'https://www.fab.com/listings/72681aba-eb5a-4582-8e55-ee45e93e999a', storeLabel: 'Get it on Fab', text: 'A loadout screen with attachment slots, stat comparison and a 3D weapon preview, driven by data assets.' },
+    ],
     documentationUrl: '#/docs/owui',
     introduction: 'The whole UI of your game, ready to drop in. Add one component to your Player Controller, pick a config and press Play: front end, pause, settings, saves, loading screen and HUD are there. Add the packs you need and switch the whole look with one call.',
     features: [

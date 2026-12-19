@@ -13,7 +13,7 @@ export const owuiVideos = {
     text: 'Everything inside version 1.1, and how it drops into your own project, in five and a half minutes.', alt: 'OWUI Ultimate 1.1 feature overview video.',
   },
   core: {
-    youtubeId: '', src: asset('owui/base_kit_poster.jpg'), title: 'Base Kit overview',
+    youtubeId: 'IfE_HScR73Q', src: asset('owui/base_kit_poster.jpg'), title: 'Base Kit overview',
     text: 'The core that every pack and theme builds on: front end, settings, saves, HUD and UI Studio.', alt: 'OWUI Base Kit overview video.',
   },
 };
