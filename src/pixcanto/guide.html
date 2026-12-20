@@ -1,0 +1,72 @@
+<main class="inner"><div class="split" style="align-items:center;margin-bottom:40px">
+<div><h1>Animate Pip<em style="font-style:normal;color:var(--berry)">.</em></h1>
+<p class="lede">Start with a six-frame walk, give the scarf a little lift and export your first sprite sheet.</p>
+<div class="links"><a class="btn" href="/pixcanto/draw/#scarf" target="_blank" rel="noopener">Open Scarf motion ↗</a><a href="/pixcanto/draw/Scarf-motion.pls" download>Download .pls</a></div>
+<small>56 × 56 px · 6 frames · 125 ms per frame</small></div><div class="player" role="group" aria-label="Preview Pip’s walk">
+<div class="stage"><span>8 FPS</span><div class="shadow"></div><div class="pose" role="img" aria-label="Pip walking with a teal scarf"></div></div>
+<div class="bar" hidden><button class="toggle" type="button" aria-label="Play walk"></button><div class="frames"></div></div>
+</div>
+</div><div id="motion" class="row">
+<div><span class="tag">01 / Timeline</span><h2>Read the walk</h2>
+<p>In <b>Scarf motion</b>, open the bottom Timeline and choose <b>Walk</b>. Press Play, pause, then drag across the numbered frames. The six poses loop in 0.75 seconds.</p>
+<p>Toggle the eye beside <b>Scarf</b>. Pip keeps walking. Turn it back on and select the Scarf row. Each cell holds one drawing for that layer and frame.</p></div>
+<figure><img src="/pixcanto/timeline.png" alt="The six frames of Walk with separate Scarf, Body and Tail rows"><figcaption>Diamonds on frames 1, 4 and 6 mark layer transforms. The other positions are interpolated.</figcaption></figure>
+</div>
+<div class="row">
+<div><span class="tag">02 / Canvas handles</span><h2>Lift the loose end</h2>
+<p>Click the <b>Scarf</b> cell under <b>3</b>. Drag the leftmost puppet pin up a little. The other two points keep the fabric near Pip’s neck. Right-click a pin to see its options.</p>
+<p>Try frame <b>4</b>. Move one lattice point and watch a larger section bend. Click <b>Transform</b> above the canvas to change the layer key instead. Undo experiments with <kbd>Ctrl Z</kbd>.</p>
+<p><b>Edit rig</b> lets you work on poses. Apply a pose or bake a clip when you want that rig preview turned into drawings. Compare the existing <b>Pin wave</b> and <b>Lattice wave</b> clips. Return to <b>Walk</b> to edit the rigs.</p></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<figure><img src="/pixcanto/puppet.png" alt="Three puppet pins on the teal scarf"><figcaption>Frame 3 · Puppet</figcaption></figure>
+<figure><img src="/pixcanto/lattice.png" alt="Lattice grid across the scarf"><figcaption>Frame 4 · Lattice</figcaption></figure>
+</div></div>
+<div class="row">
+<div><span class="tag">03 / Attachments</span><h2>Follow the hand</h2>
+<p>Open the cog beside <b>Layers</b> and choose <b>Sockets</b>. Find <b>Hand</b>. Scrub Walk to follow the attachment point. The separate Lantern asset has a four-frame <b>Glow</b> animation.</p>
+<p>Use <b>Hide attachments</b> in the cog menu to see what Pip’s PNG will contain. Restore the attachment preview afterwards.</p></div>
+<div><h3>Three different controls</h3><ul>
+<li><b>Pivot</b> sets the sprite origin. Pip’s is at (28, 50), near the feet.</li>
+<li><b>Collision</b> holds a 16 × 25 px solid box for the body. Check the handles on the canvas.</li>
+<li><b>Sockets</b> place another asset relative to this one. The lamp can move without redrawing Pip.</li></ul>
+<small>Save the project to retain these settings. A PNG contains the rendered pixels of the selected asset.</small></div>
+</div>
+<div class="row" id="style">
+<div><span class="tag">04 / Layer FX</span><h2>Recolour the scarf</h2>
+<p>Open the second example, <b>Scarf study</b>. Select <b>Scarf</b> and click <b>fx</b> at the foot of Layers. Toggle <b>Enable effects</b> with Preview changes checked to compare the original teal and the new colour.</p>
+<p>Start with a 1 px outline and 60% pink tint. Try 0 px and 25%. Scrub the preview, then choose <b>Apply effects</b> or <b>Cancel</b>. These settings cover the layer across all clips, even when you edit one frame.</p>
+<div class="links"><a class="btn" href="/pixcanto/draw/index.html#study" target="_blank" rel="noopener">Open Scarf study ↗</a><a href="/pixcanto/draw/Scarf-study.pls" download>Download .pls</a></div></div>
+<figure><img src="/pixcanto/effects.png" alt="Outline set to one pixel and tint set to 60 percent on the Scarf layer"><figcaption>Only the scarf changes. The original artwork remains editable.</figcaption></figure>
+</div>
+<div class="row"><div><span class="tag">05 / Linked drawings</span><h2>Hold a pose</h2>
+<p>Stay in <b>Scarf study → Pin wave</b>. Step through the 11 frames. The scarf moves while Body and Tail each reuse one drawing. The connecting lines tell you which cells are linked.</p></div>
+<div><h3>Try a single-frame edit</h3><ol>
+<li>Right-click a middle cell in the Body row. Choose <b>Separate drawing</b> before painting.</li>
+<li>Add a highlight with the pencil. Step to the previous and next frames to check that only one changed.</li>
+<li>Undo the mark and the separation to return to the linked version.</li>
+</ol></div></div>
+<div id="export" class="row">
+<div><span class="tag">06 / Save and export</span><h2>Keep the editable original</h2>
+<p>Use <b>File → Save as…</b> to name your version. Keep a downloaded <b>.pls</b> before switching devices or clearing browser data. Test it with <b>File → Open file</b>.</p>
+<p>Return to <b>Scarf motion → Pip → Walk</b>. Click <b>Export</b> and use 0 px sheet padding to reproduce this strip. Select Lantern separately under <b>Assets</b> for its own sheet.</p></div>
+<div><div class="strip"><img src="/pixcanto/walk.png" alt="The six walking poses in order on a single transparent sprite sheet"></div>
+<ul><li><b>Current frame</b> · one 56 × 56 px PNG.</li>
+<li><b>Sprite sheet</b> · six frames in a 336 × 56 px PNG. Set playback to 8 fps in your game.</li>
+<li><b>PNG frames</b> · a ZIP of six numbered PNGs.</li></ul>
+<small>Layer FX appear in the rendered art. Editable layers, frame timing, rigs, collision and sockets stay in the project.</small></div>
+</div>
+<div class="toolslist" id="tools">
+<span class="tag">Try it yourself</span><h2>Make the walk your own</h2>
+<details><summary>Paint a highlight</summary>
+<p>Select a Body drawing. Press <kbd>B</kbd> for a solid brush, <kbd>Alt</kbd> + click a light fur colour and use <kbd>[</kbd> or <kbd>]</kbd> to change brush size. Add a single pixel above the eye. Right-click to erase. Try Grid and Pixel Preview to check the silhouette at game size.</p></details>
+<details><summary>Adjust the tail silhouette</summary>
+<p>Choose Tail and select the tip with the marquee or wand. Hold <kbd>Shift</kbd> to add to your selection and <kbd>Alt</kbd> to subtract. Try <kbd>T</kbd> for Free transform or <kbd>Shift T</kbd> for a lattice. Confirm the change and press <kbd>Ctrl D</kbd> to deselect.</p></details>
+<details><summary>Keep shading on a separate layer</summary>
+<p>Add a layer directly above Body. Use <kbd>Ctrl Alt G</kbd> to clip it to the layer below. Paint across the edge of the coat and lower the new layer’s opacity. Toggle its eye to compare. Use a layer mask to hide part of the shading without erasing it.</p></details>
+<details><summary>Change the rhythm</summary>
+<p>Pick a contact pose in Walk. Duplicate it with <kbd>Ctrl Shift D</kbd>, then press <kbd>Enter</kbd> on the canvas to play. The extra frame holds the step longer. Turn on onion skinning to compare your drawing to its neighbours. Undo the extra frame before matching the six-frame export above.</p></details>
+<details><summary>See the sprite in context</summary>
+<p>Use <b>In scene → Edit</b> to position and scale Pip against a background. Check that the scarf is readable at the size you plan to use. The background stays out of the PNG.</p></details>
+<details><summary>Find your work again</summary>
+<p>Use <kbd>Ctrl Space</kbd> to open Assets. Check My Projects for your saved work and My Assets for individual sprites. Browser recovery belongs to the current browser and site. Use <b>File → Download copy</b> for a portable backup. Find more key bindings in <b>File → Shortcuts</b>.</p></details>
+</div></main>

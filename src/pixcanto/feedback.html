@@ -1,0 +1,13 @@
+<main class="inner"><div class="split side"><div><h1>Feedback</h1><p class="lede">Tell us where you got stuck or what would make drawing easier.</p>
+<div class="question"><b>Reporting a bug?</b><p>Include your browser, what you tried and what happened. Please leave out private artwork and personal details.</p></div>
+<p><a href="support.html">Browse common questions →</a></p></div>
+<form id="feedback" method="post" action="https://api.web3forms.com/submit">
+<label>What can we help with?<select name="topic"><option>Get help</option><option>Report a bug</option><option>Suggest a feature</option><option>Share feedback</option><option>Privacy request</option></select></label>
+<label>Message<textarea rows="6" name="message" required maxlength="5000" placeholder="What were you working on?"></textarea></label>
+<label>Email for a reply<input type="email" name="email" autocomplete="email" required maxlength="200" placeholder="you@example.com"></label>
+<p>GOUTAM Lab receives your message through Web3Forms. <a href="privacy.html">Privacy notice</a></p>
+<input type="checkbox" hidden name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit" disabled>Send feedback</button>
+<p role="status" aria-live="polite"></p>
+<noscript>Enable JavaScript to send a message or <a href="{{discord}}">join our Discord</a>.</noscript>
+</form></div></main>

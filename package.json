@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "node scripts/generate-demo-manifest.mjs && node scripts/generate-guide.mjs && node scripts/generate-library-guides.mjs && node scripts/generate-terms.mjs && vite build && node scripts/prepare-sites-build.mjs",
+    "dev": "node scripts/generate-pixcanto.mjs && vite",
+    "build": "node scripts/generate-pixcanto.mjs && node scripts/generate-demo-manifest.mjs && node scripts/generate-guide.mjs && node scripts/generate-library-guides.mjs && node scripts/generate-terms.mjs && vite build && node scripts/prepare-sites-build.mjs",
     "preview": "vite preview",
     "preview:browser": "node scripts/open-preview.mjs",
     "test:sites": "node --test tests/sites-worker.test.mjs",

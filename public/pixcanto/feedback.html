@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback · PixCanto</title>
+<meta name="description" content="Contact GOUTAM Lab for help with PixCanto, report a bug or suggest a feature.">
+<meta property="og:image" content="https://goutam2305.github.io/pixcanto/preview.png">
+<link rel="icon" href="/pixcanto/tiger.png">
+<link rel="preload" href="/pixcanto/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pixcanto/style.css">
+<link rel="stylesheet" href="/pixcanto/shared.css">
+<script defer src="/pixcanto/feedback.js" data-form="05fa382e-3ecd-448a-8d95-53796a361c4a"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="/pixcanto/"><img src="/pixcanto/tiger.png" width="72" height="65" alt="">PixCanto</a>
+<nav aria-label="Main"><a href="/pixcanto/#tools">Tools</a> <a href="/pixcanto/draw/guide.html">Guide</a> <a href="/pixcanto/support.html">Support</a> <a href="/pixcanto/feedback.html" aria-current="page">Feedback</a></nav>
+<a class="btn" href="/pixcanto/draw/">Open editor ↗</a>
+</header>
+<main class="inner"><div class="split side"><div><h1>Feedback</h1><p class="lede">Tell us where you got stuck or what would make drawing easier.</p>
+<div class="question"><b>Reporting a bug?</b><p>Include your browser, what you tried and what happened. Please leave out private artwork and personal details.</p></div>
+<p><a href="support.html">Browse common questions →</a></p></div>
+<form id="feedback" method="post" action="https://api.web3forms.com/submit">
+<label>What can we help with?<select name="topic"><option>Get help</option><option>Report a bug</option><option>Suggest a feature</option><option>Share feedback</option><option>Privacy request</option></select></label>
+<label>Message<textarea rows="6" name="message" required maxlength="5000" placeholder="What were you working on?"></textarea></label>
+<label>Email for a reply<input type="email" name="email" autocomplete="email" required maxlength="200" placeholder="you@example.com"></label>
+<p>GOUTAM Lab receives your message through Web3Forms. <a href="privacy.html">Privacy notice</a></p>
+<input type="checkbox" hidden name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit" disabled>Send feedback</button>
+<p role="status" aria-live="polite"></p>
+<noscript>Enable JavaScript to send a message or <a href="https://discord.gg/YbMuvUwPXw">join our Discord</a>.</noscript>
+</form></div></main>
+<footer>
+<a class="lab" href="/">PixCanto <small>by GOUTAM Lab</small></a>
+<nav aria-label="More"><a href="/pixcanto/draw/guide.html">Guide</a> <a href="/pixcanto/support.html">Support</a> <a href="/pixcanto/feedback.html" aria-current="page">Feedback</a> <a href="/pixcanto/privacy.html">Privacy</a> <a href="/pixcanto/credits.html">Credits</a></nav>
+</footer>
+</body>
+</html>

@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PixCanto · Free pixel art and sprite animation editor</title>
-<meta name="description" content="Draw pixel art, animate sprites and export transparent PNG sprite sheets in your browser. Try a six-frame walk with editable puppet pins and lattice controls.">
-<link rel="icon" href="tiger.png">
-<link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Draw pixel art, animate sprites and export transparent PNG sprite sheets in your browser.">
 <meta property="og:image" content="https://goutam2305.github.io/pixcanto/preview.png">
-<script defer src="walk.js"></script>
+<link rel="icon" href="/pixcanto/tiger.png">
+<link rel="preload" href="/pixcanto/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/pixcanto/style.css">
+<link rel="stylesheet" href="/pixcanto/shared.css">
+<script defer src="/pixcanto/walk.js"></script>
 </head>
 <body>
 <header>
-<a class="brand" href="./"><img width="72" height="65" src="tiger.png" alt="">PixCanto</a>
-<nav aria-label="Main"><a href="#tools">Tools</a><a href="draw/guide.html">Guide</a><a href="/#/contact/pixcanto">Feedback</a></nav>
-<a class="btn" href="draw/">Open editor ↗</a>
+<a class="brand" href="/pixcanto/"><img src="/pixcanto/tiger.png" width="72" height="65" alt="">PixCanto</a>
+<nav aria-label="Main"><a href="/pixcanto/#tools">Tools</a> <a href="/pixcanto/draw/guide.html">Guide</a> <a href="/pixcanto/support.html">Support</a> <a href="/pixcanto/feedback.html">Feedback</a></nav>
+<a class="btn" href="/pixcanto/draw/">Open editor ↗</a>
 </header>
 <main>
 <section class="hero">
 <div class="intro">
 <h1>Draw pixels.<span>Make them move.</span></h1>
 <p>A free pixel art and sprite animation editor that runs in your browser.</p>
-<div class="links"><a class="btn" href="draw/">Launch editor ↗</a><a class="btn ghost" href="draw/#scarf">Try an example</a></div>
+<div class="links"><a class="btn" href="/pixcanto/draw/">Launch editor ↗</a><a class="btn ghost" href="/pixcanto/draw/#scarf">Try an example</a></div>
 <small>No login · Local saves · PNG export</small>
 </div>
 <div class="player" role="group" aria-label="Preview Pip’s walk">
@@ -37,17 +38,17 @@
 <details open name="tools">
 <summary><b>01</b>Puppet pins</summary>
 <p>Move the pin at the tip of Pip’s scarf. The other two hold the fabric near the neck. Try it on frame 3 of Walk.</p>
-<a class="btn" href="draw/?tool=puppet#scarf">Open in editor ↗</a>
+<a class="btn" href="/pixcanto/draw/?tool=puppet#scarf">Open in editor ↗</a>
 </details>
 <details name="tools">
 <summary><b>02</b>Lattice</summary>
 <p>Bend a whole patch of fabric by dragging points on a grid. Try lifting the end of the scarf on frame 4.</p>
-<a class="btn" href="draw/?tool=lattice#scarf">Open in editor ↗</a>
+<a class="btn" href="/pixcanto/draw/?tool=lattice#scarf">Open in editor ↗</a>
 </details>
 <details name="tools">
 <summary><b>03</b>Layer FX</summary>
 <p>Change the scarf’s tint and outline across every frame. Toggle the effects to see the original drawing.</p>
-<a class="btn" href="draw/?tool=effects#study">Open in editor ↗</a>
+<a class="btn" href="/pixcanto/draw/?tool=effects#study">Open in editor ↗</a>
 </details>
 </div>
 <div class="sample"><img src="puppet.png" alt="Puppet pins on the scarf in PixCanto" width="389" height="389"></div>
@@ -55,11 +56,12 @@
 </section>
 <section class="notes">
 <div><h2>Your files stay with you.</h2><p>Download a .pls project to keep an editable backup. Export a frame, sprite sheet or ZIP of PNGs for your game.</p></div>
-<div><h2>What’s next</h2><p>We’re planning tile maps, animated effects and tools for Unity, Unreal and Godot. <a href="/#/contact/pixcanto">Tell us what you need.</a></p></div>
+<div><h2>What’s next</h2><p>We’re planning tile maps, animated effects and tools for Unity, Unreal and Godot. <a href="/pixcanto/feedback.html">Tell us what you need.</a></p></div>
 </section>
 </main>
-<footer><a class="lab" href="/">GOUTAM Lab</a>
-<nav aria-label="More"><a href="https://ko-fi.com/goutamlab" rel="noopener noreferrer" target="_blank">Support</a><a href="/#/contact/pixcanto">Feedback</a><a href="draw/privacy.txt">Privacy</a><a href="draw/third-party.txt">Notices</a><a href="fonts.txt">Fonts</a></nav>
+<footer>
+<a class="lab" href="/">PixCanto <small>by GOUTAM Lab</small></a>
+<nav aria-label="More"><a href="/pixcanto/draw/guide.html">Guide</a> <a href="/pixcanto/support.html">Support</a> <a href="/pixcanto/feedback.html">Feedback</a> <a href="/pixcanto/privacy.html">Privacy</a> <a href="/pixcanto/credits.html">Credits</a></nav>
 </footer>
 </body>
 </html>

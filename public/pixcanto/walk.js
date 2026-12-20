@@ -42,7 +42,7 @@ const previews = [
   ['lattice.png','Lattice grid over the scarf on frame 4'],
   ['effects.png','Layer FX preview with a tinted scarf and one-pixel outline'],
 ]
-document.querySelectorAll('details').forEach((item, i) => {
+document.querySelectorAll('.options details').forEach((item, i) => {
   item.addEventListener('toggle', () => {
     if (!item.open) return
     sample.src = previews[i][0]
