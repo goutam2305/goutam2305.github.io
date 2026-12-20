@@ -99,6 +99,7 @@ test('gallery has EasyViewer, OWUI Ultimate and E-Z Topology, Tools/About me nav
   render(<App />);
   const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
   assert.deepEqual(within(navigation).getAllByRole('link').map((link) => link.textContent), ['Tools', 'About me', 'Contact']);
+  assert.equal(document.title, 'GOUTAM Lab');
   assert.equal(screen.getAllByRole('article').length, 4);
   assert.equal(screen.getAllByRole('img').length, 4);
   assert.equal(screen.getByRole('link', {name:'PixCanto'}).getAttribute('href'), '/pixcanto/');

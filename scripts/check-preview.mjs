@@ -6,7 +6,7 @@ const preview = process.argv[2] ?? 'http://127.0.0.1:4173/';
 const response = await fetch(preview);
 assert.equal(response.status, 200);
 const html = await response.text();
-assert.ok(html.includes('Tools — GOUTAM Lab'));
+assert.ok(html.includes('<title>GOUTAM Lab</title>'));
 for (const filename of ['ez-topology.webp']) {
   const asset = await fetch(new URL(`assets/${filename}`, preview));
   assert.equal(asset.status, 200, filename);

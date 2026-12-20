@@ -28,7 +28,7 @@ export function App() {
   useEffect(() => {
     if (route.page === 'web') { window.location.replace(route.url); return; }
     const label = route.page === 'project' ? route.project.name : route.page === 'product-documentation' ? `${route.project.name} documentation` : route.page === 'documentation' ? 'E-Z Topology documentation' : route.page === 'about' ? 'About me' : route.page === 'contact' ? 'Contact' : route.page === 'terms' ? 'Software terms' : route.page === 'not-found' ? 'Page not found' : 'Tools';
-    document.title = `${label} — GOUTAM Lab`;
+    document.title = route.page === 'tools' ? 'GOUTAM Lab' : `${label} — GOUTAM Lab`;
     if (firstRender.current) { firstRender.current = false; if (!(['documentation', 'product-documentation'].includes(route.page) && route.section)) return; }
     window.scrollTo({ top: 0, behavior: 'instant' });
     main.current?.focus({ preventScroll: true });
@@ -69,7 +69,6 @@ export function App() {
         <div className="footer-inner">
           <div className="footer-identity">
             <span className="footer-wordmark">GOUTAM Lab<span className="brand-cursor" aria-hidden="true">_</span></span>
-            <p>{site.tagline}</p>
             {featured && <div className="footer-featured"><h2>New from the lab</h2><p><b>{featured.name}</b> · {featured.badge}</p><a className="footer-cta" href={`#/tools/${featured.id}`}>Take a look <ArrowUpRight size={16} aria-hidden="true" /></a></div>}
           </div>
           <nav className="footer-col" aria-label="Footer: explore"><h2>Explore</h2><a href="#/">Projects and tools</a><a href="#/about">About me</a><a href="#/contact">Contact</a></nav>

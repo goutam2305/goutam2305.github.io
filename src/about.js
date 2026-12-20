@@ -6,8 +6,8 @@ export const about = {
   photoAlt: 'Portrait of Gowthaman.',
   lead: 'I’m Gowthaman, Goutam for short. An engineer who fell for 3D and never looked back.',
   intro: [
-    'I’m a senior 3D artist based in Bangalore, and a game developer at heart. Alongside my day job I build the things I wish I had: tools, game projects and assets for 3D and game development.',
-    'GOUTAM Lab is where all of it lives: paid projects on Fab and free tools you can download right here.',
+    'I’m a senior 3D artist based in Bangalore, and a game developer at heart. Outside work, I build tools I wish I had for my own creative projects.',
+    'GOUTAM Lab brings those projects together, from browser apps like PixCanto to downloadable tools and assets on Fab.',
   ],
   // Stops on the journey map, oldest first. The last one is "you are here".
   journey: [
@@ -68,7 +68,7 @@ export const about = {
   next: {
     title: 'More to come. Free and paid.',
     text: [
-      'More projects, tools and assets for 3D and game development are on the way, for more engines and apps, free and paid.',
+      'I’m working on more tools for drawing, animation, modelling and making games.',
       'Further ahead, I want to explore real-time rendering inside DCC applications.',
     ],
   },

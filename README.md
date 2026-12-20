@@ -1,6 +1,6 @@
 # GOUTAM Lab
 
-An independent portfolio for practical 3D tools. The first project is **E-Z Topology**, a free retopology tool being built for **3ds Max**. Maya support is planned.
+A portfolio of tools, assets and creative projects.
 
 Website: https://goutam2305.github.io/ · Documentation: https://goutam2305.github.io/#/docs/ez-topology
 

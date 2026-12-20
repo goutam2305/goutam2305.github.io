@@ -1,7 +1,6 @@
 // Site-wide settings for contact and support.
 
 export const site = {
-  tagline: 'Tools and assets for 3D and game development.',
   discordUrl: 'https://discord.gg/YbMuvUwPXw',
   youtubeUrl: 'https://www.youtube.com/channel/UCxd30Bgfyg_DzmDX8uaNmzA',
   // Web3Forms access key: messages from the contact form arrive in the inbox the key was made for.
