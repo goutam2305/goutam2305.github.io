@@ -4,7 +4,7 @@ const send = form.querySelector('button')
 const statusLine = form.querySelector('[role=status]')
 const requested = new URLSearchParams(location.search).get('topic')
 const {topic, message, email, botcheck} = form.elements
-const preset = {help:'Get help', privacy:'Privacy request', bug:'Report a bug'}[requested]
+const preset = {help:'Get help', privacy:'Privacy request', bug:'Report a bug', feature:'Suggest a feature'}[requested]
 if (typeof preset === 'string') topic.value = preset
 send.disabled = !key
 if (!key) statusLine.textContent = 'The form is unavailable. Please use Discord on the Support page.'

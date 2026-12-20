@@ -88,3 +88,23 @@ test('PixCanto support, privacy and contact form with simulated delivery',async 
   await expect(page).toHaveURL(/pixcanto\/$/);
   expect(errors).toEqual([]);
 });
+
+test('Roadmap from support distinguishes prototypes, expands plans and opens feature feedback', async ({page}) => {
+  await page.goto('/pixcanto/support.html');
+  await page.getByRole('link', {name:'Roadmap'}).click();
+  await expect(page).toHaveURL(/pixcanto\/#roadmap$/);
+  const section = page.locator('#roadmap');
+  await expect(section.locator('summary')).toHaveCount(7);
+  await expect(section.getByText('Prototype', {exact:true})).toHaveCount(2);
+  await expect(section.getByText('Planned', {exact:true})).toHaveCount(5);
+  for (const width of [320,390,881,1024,1240]) {
+    await page.setViewportSize({width, height:900});
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  await section.getByText('Procedural levels').click();
+  await expect(section.getByText(/Grow a forest/)).toBeVisible();
+  await section.getByText('Engine plugins').click();
+  await expect(section.getByText(/Free plugins for Unreal/)).toBeVisible();
+  await section.getByRole('link', {name:/Suggest a feature/}).click();
+  await expect(page.locator('select[name="topic"]')).toHaveValue('Suggest a feature');
+});

@@ -23,7 +23,7 @@ const descriptions = {
 for (const [page, path] of Object.entries(routes)) {
   const links = names => names.map(name => {
     const key = name.toLowerCase()
-    const url = root + (key==='tools' ? '#tools' : routes[key])
+    const url = root + (['tools','roadmap'].includes(key) ? '#'+key : routes[key])
     return '<a href="'+url+'"'+(page===key ? ' aria-current="page"' : '')+'>'+name+'</a>'
   }).join(' ')
   const article = readFileSync('src/pixcanto/'+page+'.html','utf8')
@@ -48,7 +48,7 @@ ${scripts.join('')}
 <body>
 <header>
 <a class="brand" href="/pixcanto/"><img src="/pixcanto/tiger.png" width="72" height="65" alt="">PixCanto</a>
-<nav aria-label="Main">${links(['Tools','Guide','Support','Feedback'])}</nav>
+<nav aria-label="Main">${links(['Tools','Roadmap','Guide','Support','Feedback'])}</nav>
 <a class="btn" href="/pixcanto/draw/">Open editor ↗</a>
 </header>
 ${article.trim()}
