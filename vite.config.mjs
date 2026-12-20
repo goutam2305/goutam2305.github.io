@@ -20,5 +20,17 @@ export default defineConfig({
       clientFiles: ["./src/main.jsx"],
     },
   },
-  plugins: [react()],
+  // Serve the same directory indexes as Pages, before Vite's SPA fallback.
+  plugins: [react(), {
+    name: 'pixcanto-index',
+    configureServer: mountDraw,
+    configurePreviewServer: mountDraw,
+  }],
 });
+
+function mountDraw(server) {
+  server.middlewares.use((req, _res, next) => {
+    req.url = req.url.replace(/^\/pixcanto\/(?:draw\/)?(?=\?|$)/, '$&index.html');
+    next();
+  });
+}

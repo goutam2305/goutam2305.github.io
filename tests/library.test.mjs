@@ -24,8 +24,8 @@ test('website assets allow only the approved MZPs and exclude loose private runt
   assert.deepEqual(names.filter(name => /\.mzp$/i.test(name)).map(name => name.replaceAll('\\', '/')).sort(), catalog.filter(project => project.release).map(project => `downloads/${project.release.fileName}`).sort());
 });
 
-test('only OWUI Ultimate, EasyViewer and E-Z Topology are on the site (OWUI first); hidden tools have no page or guide route', () => {
-  assert.deepEqual(projects.map((p) => p.id), ['owui', 'easyviewer', 'ez-topology']);
+test('only OWUI Ultimate, EasyViewer, E-Z Topology and PixCanto are on the site (OWUI first); hidden tools have no page or guide route', () => {
+  assert.deepEqual(projects.map((p) => p.id), ['owui', 'easyviewer', 'ez-topology', 'pixcanto']);
   assert.deepEqual(catalog.filter((p) => p.hidden).map((p) => p.id), ['ez-stitchnseam', 'ez-reference']);
   for (const { id } of catalog.filter((p) => p.hidden)) {
     for (const hash of [`#/tools/${id}`, `#/docs/${id}`, `#/docs/${id}?section=overview`]) assert.equal(parseRoute(hash).page, 'not-found', hash);
@@ -33,7 +33,7 @@ test('only OWUI Ultimate, EasyViewer and E-Z Topology are on the site (OWUI firs
 });
 
 test('product documentation routes resolve to their own project', () => {
-  for (const { id } of projects.filter((p) => p.id !== 'ez-topology')) {
+  for (const { id } of projects.filter((p) => p.id !== 'ez-topology' && !p.webUrl)) {
     const route = parseRoute(`#/docs/${id}?section=overview`);
     assert.equal(route.page, 'product-documentation');
     assert.equal(route.project.id, id);
@@ -97,13 +97,13 @@ test('paid product guides never show 3ds Max install steps or free-beta terms', 
   }
 });
 
-test('software terms cover exactly the free tools and exclude every paid product', async () => {
+test('software terms cover exactly the free downloadable tools and exclude every paid product', async () => {
   const { termsSections, termsText } = await import('../src/terms.js');
   const section = (title) => termsSections.find(([name]) => name === title)[1];
   const scope = section('What these terms cover');
   const paid = section('Paid products');
   for (const project of catalog) {
-    assert.equal(scope.includes(project.name), project.tier === 'free' && !project.hidden, `${project.name} in the terms scope`);
+    assert.equal(scope.includes(project.name), project.tier === 'free' && !project.hidden && !project.webUrl, `${project.name} in the terms scope`);
     assert.equal(paid.includes(project.name), project.tier === 'paid', `${project.name} in the paid section`);
   }
   assert.match(paid, /licensed only through Fab/);
@@ -111,7 +111,7 @@ test('software terms cover exactly the free tools and exclude every paid product
   assert.equal(readFileSync('public/docs/GOUTAM-Lab-Software-Terms.txt', 'utf8').replaceAll('\r\n', '\n'), termsText);
 });
 
-test('paid products are sold on Fab only and free tools are downloaded here only', async () => {
+test('paid products are sold on Fab only and free tools are hosted here', async () => {
   const { getStoreUrl } = await import('../src/projects.js');
   for (const project of projects) {
     if (project.tier === 'paid') {
@@ -120,7 +120,13 @@ test('paid products are sold on Fab only and free tools are downloaded here only
       assert.match(project.support, /licensed only through Fab/);
     } else {
       assert.equal(project.tier, 'free');
-      assert.ok(getDownloadUrl(project));
+      if (project.webUrl) {
+        assert.equal(project.webUrl, '/pixcanto/');
+        assert.equal(getDownloadUrl(project), null);
+        assert.deepEqual(parseRoute('#/tools/pixcanto'), {page:'web', url:project.webUrl});
+        assert.deepEqual(parseRoute('#/docs/pixcanto'), {page:'web', url:project.documentationUrl});
+        assert.equal(parseRoute('#/contact/pixcanto').topic, 'PixCanto beta feedback');
+      } else assert.ok(getDownloadUrl(project));
       assert.equal(getStoreUrl(project), null);
     }
   }

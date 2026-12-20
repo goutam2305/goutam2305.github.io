@@ -99,8 +99,9 @@ test('gallery has EasyViewer, OWUI Ultimate and E-Z Topology, Tools/About me nav
   render(<App />);
   const navigation = screen.getByRole('navigation', { name: 'Main navigation' });
   assert.deepEqual(within(navigation).getAllByRole('link').map((link) => link.textContent), ['Tools', 'About me', 'Contact']);
-  assert.equal(screen.getAllByRole('article').length, 3);
-  assert.equal(screen.getAllByRole('img').length, 3);
+  assert.equal(screen.getAllByRole('article').length, 4);
+  assert.equal(screen.getAllByRole('img').length, 4);
+  assert.equal(screen.getByRole('link', {name:'PixCanto'}).getAttribute('href'), '/pixcanto/');
   assert.equal(screen.queryByText('Segmentation'), null);
   assert.equal(screen.queryByText('Generate Mesh'), null);
   assert.equal(screen.getByRole('heading', { name: 'E-Z Topology' }).tagName, 'H2');
@@ -144,10 +145,10 @@ test('Available shows the available tools and the filter can return to All tools
   const input = user();
   await input.click(screen.getByRole('button', { name: 'Filter tools: All tools' }));
   await input.click(screen.getByRole('menuitemradio', { name: 'Available' }));
-  assert.equal(screen.queryAllByRole('article').length, 3); // OWUI Ultimate, EasyViewer and E-Z Topology (OWUI live on Fab since 6 Dec 2026)
+  assert.equal(screen.queryAllByRole('article').length, 4);
   await input.click(screen.getByRole('button', { name: 'Filter tools: Available' }));
   await input.click(screen.getByRole('menuitemradio', { name: 'All tools' }));
-  assert.equal(screen.getAllByRole('article').length, 3);
+  assert.equal(screen.getAllByRole('article').length, 4);
   assert.equal(document.activeElement, screen.getByRole('button', { name: 'Filter tools: All tools' }));
 });
 

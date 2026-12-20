@@ -1,0 +1,5 @@
+PixCanto Draw beta
+
+The editor processes artwork locally in your browser. No account is required. Project recovery uses storage on this browser and site. Clearing site data, changing browsers or changing the site address may make these copies unavailable. Use File > Download copy to keep a separate .pls project.
+
+The editor includes no advertising or analytics scripts. The hosting provider receives ordinary web requests when serving the site.

@@ -4,8 +4,8 @@ import { projects, filterProjects, getDownloadUrl, parseRoute, getInitialTheme }
 
 test('OWUI Ultimate is first; E-Z Topology plans Maya, not as a current platform', () => {
   assert.equal(projects[0].name, 'OWUI Ultimate');
-  assert.deepEqual(projects.map((p) => p.tier), ['paid', 'paid', 'free']);
-  assert.equal(projects.length, 3);
+  assert.deepEqual(projects.map((p) => p.tier), ['paid', 'paid', 'free', 'free']);
+  assert.equal(projects.length, 4);
   const topology = projects.find((p) => p.id === 'ez-topology');
   assert.equal(topology.documentationUrl, '#/docs/ez-topology');
   assert.deepEqual(topology.platforms, ['3ds Max']);
@@ -13,7 +13,7 @@ test('OWUI Ultimate is first; E-Z Topology plans Maya, not as a current platform
   assert.equal(new Set(projects.map((p) => p.id)).size, projects.length);
 });
 
-test('available means a real approved download, including beta releases', () => {
+test('available means a web app, listing or approved download, including beta releases', () => {
   assert.deepEqual(filterProjects(projects, 'available'), projects.filter((p) => p.status !== 'coming-soon'));
   const topology = projects.find((p) => p.id === 'ez-topology');
   assert.deepEqual(filterProjects([{ ...topology, downloadUrl: null }], 'available'), []);

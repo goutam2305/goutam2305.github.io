@@ -11,4 +11,4 @@ export const site = {
   kofiUrl: 'https://ko-fi.com/goutamlab',
 };
 
-export const contactTopics = ['Product help', 'Business or collaboration', 'Press or YouTube', 'Something else'];
+export const contactTopics = ['Product help', 'PixCanto beta feedback', 'Business or collaboration', 'Press or YouTube', 'Something else'];

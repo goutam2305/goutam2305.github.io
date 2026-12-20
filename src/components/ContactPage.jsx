@@ -4,7 +4,7 @@ import { YoutubeLogo } from '@phosphor-icons/react/dist/csr/YoutubeLogo';
 import { PaperPlaneTilt } from '@phosphor-icons/react/dist/csr/PaperPlaneTilt';
 import { contactTopics, site } from '../site';
 
-export function ContactPage() {
+export function ContactPage({ topic: initialTopic }) {
   const [state, setState] = useState('idle'); // idle | sending | sent | error
   const ready = Boolean(site.web3formsKey);
   const submit = async (event) => {
@@ -43,8 +43,8 @@ export function ContactPage() {
           <form className="contact-form" onSubmit={submit} aria-describedby={ready ? undefined : 'contact-not-ready'}>
             <label>Your name<input name="name" autoComplete="name" required maxLength={120} /></label>
             <label>Your email<input name="email" type="email" autoComplete="email" required maxLength={200} /></label>
-            <label>Topic<select name="topic" defaultValue={contactTopics[0]}>{contactTopics.map((topic) => <option key={topic}>{topic}</option>)}</select></label>
-            <label>Message<textarea name="message" required rows={7} maxLength={5000} /></label>
+            <label>Topic<select name="topic" defaultValue={initialTopic || contactTopics[0]}>{contactTopics.map((topic) => <option key={topic}>{topic}</option>)}</select></label>
+            <label>Message<textarea placeholder={initialTopic ? 'Which browser did you use? What did you try, what did you expect and what happened? Please leave out private artwork.' : undefined} name="message" required rows={7} maxLength={5000} /></label>
             <input className="contact-trap" type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             {!ready && <p className="contact-note" id="contact-not-ready">The form opens very soon. Until then, reach me on Discord.</p>}
             {state === 'error' && <p className="contact-note contact-error" role="alert">The message could not be sent. Please try again, or reach me on Discord.</p>}

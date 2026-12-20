@@ -96,6 +96,20 @@ export const catalog = [
     support: 'Preview for 3ds Max 2026 on Windows. Curve network works with the included tools. Maya support is planned.',
   },
   {
+    id: 'pixcanto',
+    name: 'PixCanto',
+    status: 'beta',
+    tier: 'free',
+    badge: 'Free web app',
+    description: 'Draw pixel art, animate sprites on a layered timeline and export PNG sprite sheets. No login required.',
+    image: '/pixcanto/preview.png',
+    imageAlt: 'Pip and the lantern on the PixCanto drawing canvas with six walking poses.',
+    platforms: ['Web browser'],
+    plannedPlatforms: [],
+    webUrl: '/pixcanto/',
+    documentationUrl: '/pixcanto/draw/guide.html',
+  },
+  {
     id: 'ez-stitchnseam',
     name: 'E-Z StitchNSeam',
     hidden: true,
@@ -148,7 +162,7 @@ export const projects = catalog.filter((project) => !project.hidden);
 
 export const tiers = [
   { id: 'paid', eyebrow: 'Paid · on Fab', title: 'Projects', note: 'Complete, supported projects. Bought and downloaded through Fab.' },
-  { id: 'free', eyebrow: 'Free · download here', title: 'Free tools', note: 'Small tools shared for free. Download them right here.' },
+  { id: 'free', eyebrow: 'Free · tools and apps', title: 'Free tools', note: 'Open a web app or download a tool for free.' },
 ];
 
 export const filters = [
@@ -178,7 +192,7 @@ export function getStoreUrl(project) {
 }
 
 export function filterProjects(items, filter) {
-  if (filter === 'available') return items.filter((project) => project.status !== 'coming-soon' && (getDownloadUrl(project) || getStoreUrl(project)));
+  if (filter === 'available') return items.filter((project) => project.status !== 'coming-soon' && (project.webUrl || getDownloadUrl(project) || getStoreUrl(project)));
   if (filter === 'development') return items.filter((project) => project.status === 'development');
   return items;
 }
@@ -186,15 +200,18 @@ export function filterProjects(items, filter) {
 export function parseRoute(hash = '') {
   if (hash === '' || hash === '#' || hash === '#/' || hash === '#/tools') return { page: 'tools' };
   if (hash === '#/about') return { page: 'about' };
+  if (hash === '#/contact/pixcanto') return { page: 'contact', topic: 'PixCanto beta feedback' };
   if (hash === '#/contact') return { page: 'contact' };
   if (hash === '#/terms') return { page: 'terms' };
   const documentation = /^#\/docs\/ez-topology(?:\?section=([a-z-]+))?$/.exec(hash);
   if (documentation) return { page: 'documentation', section: documentation[1] ?? null };
   const productDocumentation = /^#\/docs\/([a-z0-9-]+)(?:\?section=([a-z-]+))?$/.exec(hash);
   const documented = productDocumentation && projects.find((item) => item.id === productDocumentation[1]);
+  if (documented?.webUrl) return { page: 'web', url: documented.documentationUrl };
   if (documented) return { page: 'product-documentation', project: documented, section: productDocumentation[2] ?? null };
   const match = /^#\/tools\/([a-z0-9-]+)$/.exec(hash);
   const project = match && projects.find((item) => item.id === match[1]);
+  if (project?.webUrl) return { page: 'web', url: project.webUrl };
   return project ? { page: 'project', project } : { page: 'not-found' };
 }
 

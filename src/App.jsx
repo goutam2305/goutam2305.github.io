@@ -26,6 +26,7 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
   useEffect(() => {
+    if (route.page === 'web') { window.location.replace(route.url); return; }
     const label = route.page === 'project' ? route.project.name : route.page === 'product-documentation' ? `${route.project.name} documentation` : route.page === 'documentation' ? 'E-Z Topology documentation' : route.page === 'about' ? 'About me' : route.page === 'contact' ? 'Contact' : route.page === 'terms' ? 'Software terms' : route.page === 'not-found' ? 'Page not found' : 'Tools';
     document.title = `${label} — GOUTAM Lab`;
     if (firstRender.current) { firstRender.current = false; if (!(['documentation', 'product-documentation'].includes(route.page) && route.section)) return; }
@@ -56,7 +57,7 @@ export function App() {
         {route.page === 'tools' && <ToolsPage filter={filter} setFilter={setFilter} />}
         {route.page === 'project' && <ProjectPage project={route.project} />}
         {route.page === 'about' && <AboutPage />}
-        {route.page === 'contact' && <ContactPage />}
+        {route.page === 'contact' && <ContactPage key={route.topic} topic={route.topic} />}
         {route.page === 'terms' && <TermsPage />}
         {route.page === 'documentation' && <DocumentationPage section={route.section} />}
         {route.page === 'product-documentation' && <LibraryDocumentationPage project={route.project} section={route.section} />}
